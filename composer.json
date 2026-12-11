@@ -1,12 +1,12 @@
 {
-    "name": "uams-web/statamic-addon-template",
-    "description": "Starting point for UAMS Statamic add-ons. Replace this description when you start an add-on from it.",
+    "name": "uams-web/aether-scholarly",
+    "description": "A Statamic add-on that aggregates research publications and routes them to verified researcher profiles.",
     "keywords": [
         "statamic",
         "statamic-addon"
     ],
     "type": "statamic-addon",
-    "homepage": "https://github.com/UAMS-Web/statamic-addon-template",
+    "homepage": "https://github.com/UAMS-Web/aether-scholarly",
     "authors": [
         {
             "name": "UAMS Web Services"
@@ -17,27 +17,27 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/UAMS-Web/statamic-addon-template/issues",
-        "source": "https://github.com/UAMS-Web/statamic-addon-template"
+        "issues": "https://github.com/UAMS-Web/aether-scholarly/issues",
+        "source": "https://github.com/UAMS-Web/aether-scholarly"
     },
     "autoload": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\": "src/"
+            "UAMSWeb\\Aether\\Scholarly\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\Aether\\Scholarly\\Tests\\": "tests/"
         }
     },
     "extra": {
         "statamic": {
-            "name": "Statamic Addon Template",
-            "description": "Replace this description when you start an add-on from the template."
+            "name": "Aether Scholarly",
+            "description": "Aggregates research publications from external sources and routes them to verified researcher profiles."
         },
         "laravel": {
             "providers": [
-                "UAMSWeb\\AddonTemplate\\ServiceProvider"
+                "UAMSWeb\\Aether\\Scholarly\\ServiceProvider"
             ]
         },
         "composer-exit-on-patch-failure": true
@@ -70,6 +70,13 @@
         "uams-web/patches-pest-plugin-mutate": "^1.4.0"
     },
     "config": {
+        "audit": {
+            "ignore": {
+                "PKSA-kv8k-d3mm-75t4": "statamic/cms held at 6.43.x per the repo decision on UAMS-Web/uams-statamic#1523; revisit when the hold lifts",
+                "PKSA-v1vr-p72f-gw6g": "statamic/cms held at 6.43.x per the repo decision on UAMS-Web/uams-statamic#1523; revisit when the hold lifts",
+                "PKSA-qprb-cyvr-r8ds": "statamic/cms held at 6.43.x per the repo decision on UAMS-Web/uams-statamic#1523; revisit when the hold lifts"
+            }
+        },
         "sort-packages": true,
         "platform": {
             "php": "8.4.27"
