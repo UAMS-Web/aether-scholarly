@@ -7,7 +7,7 @@
 ## Example
 
 ```php
-// config/statamic-addon-template.php
+// config/aether-scholarly.php
 return [
     'some_key' => 'value',
 ];
