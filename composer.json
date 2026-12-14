@@ -54,7 +54,7 @@
     ],
     "require": {
         "php": "^8.4",
-        "statamic/cms": "^6.35"
+        "statamic/cms": "^6.43.2"
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",
