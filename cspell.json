@@ -14,7 +14,12 @@
         }
     ],
     "dictionaries": ["project-words"],
-    "overrides": [],
+    "overrides": [
+        // A package name, quoted where the script records which package slowed a suite down.
+        { "filename": "scripts/check-slowest-class.php", "words": ["mitydigital", "sitemapamic"] },
+        // A repository name, cited as the source of the decision the comment describes.
+        { "filename": "rector.php", "words": ["uamswp"] }
+    ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.
     // .claude/, .agents/ and .cursor/ hold the files the sync writes: their spelling is checked at
