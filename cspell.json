@@ -15,8 +15,6 @@
     ],
     "dictionaries": ["project-words"],
     "overrides": [
-        // A package name, quoted where the script records which package slowed a suite down.
-        { "filename": "scripts/check-slowest-class.php", "words": ["mitydigital", "sitemapamic"] },
         // A repository name, cited as the source of the decision the comment describes.
         { "filename": "rector.php", "words": ["uamswp"] }
     ],
