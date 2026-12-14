@@ -45,3 +45,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Copying a license from an existing add-on: legal has not decided which license applies.
 
 **Companion.** `UAMS-Web/uams-statamic#261` and `UAMS-Web/aether-scholarly#3`.
+
+## 2026-12-14: The `statamic/cms` floor is `^6.43.2` (#24)
+
+**Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. The repository owner decided that every repository raises its floor to this.
+
+**Why.** The version in use is on the 6.43 or later line, and `uams-web/patches-statamic-cms` pins an exact 6.43 release (`6.43.2`), so `^6.35` allowed older releases than any in use.
+
+**Rejected.** Keeping `^6.35`: it promises releases that nothing uses, tested only by the lowest-version job.
+
+**Companion.** `UAMS-Web/aether-scholarly#24`.

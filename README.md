@@ -5,7 +5,7 @@ A Statamic add-on that aggregates research publications from external sources, s
 ## Requirements
 
 - PHP 8.4 or later
-- Statamic 6.35 or later
+- Statamic 6.43.2 or later
 
 ## Installation
 
