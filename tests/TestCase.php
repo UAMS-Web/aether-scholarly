@@ -64,6 +64,19 @@ abstract class TestCase extends AddonTestCase
     }
 
     /**
+     * The add-on manifest path for a parallel worker token, or null outside a
+     * parallel run. It is relative to the application's base path, because
+     * Statamic treats a Windows drive path as relative.
+     *
+     * @param  mixed  $token  The parallel worker token, or null outside a parallel run.
+     * @return ?string The worker's manifest path, or null without a usable token.
+     */
+    public static function addonsCachePath(mixed $token): ?string
+    {
+        return is_string($token) || is_int($token) ? "bootstrap/cache/test_{$token}_addons.php" : null;
+    }
+
+    /**
      * Give the application an encryption key, which a Control Panel request
      * needs for its session, and register the REST and GraphQL routes.
      *
