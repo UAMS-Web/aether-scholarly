@@ -14,8 +14,9 @@ name: CI
 # `mutate: false` skips the chain's mutation run, and `mutate-ignore: true` keeps its check of the
 # `@pest-mutate-ignore` annotations. The input came from the add-on template, whose `src/` made no
 # mutant. No mutation run of this repository's `src/` has been measured; an add-on with code to
-# mutate deletes that input. With the input false the chain's `Chain result` job treats the skipped
-# `mutate` job as success and still fails on any other skipped job.
+# mutate deletes that input. With the input false the chain's `mutation` job still runs the
+# annotation check and skips the mutation run inside it; `Chain result` accepts a job that an input
+# switched off and fails on any other skip.
 #
 # RUN_REMOTE_CI: budget kill-switch.
 # GitHub Actions minutes bill at the organization level, one pool shared by every UAMS-Web
