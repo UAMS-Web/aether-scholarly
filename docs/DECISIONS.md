@@ -50,8 +50,8 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 
 **Decision.** `composer.json` requires `statamic/cms` `^6.43.2`. The repository owner decided that every repository raises its floor to this.
 
-**Why.** `^6.35` allowed releases that are not tested: the version in use is on the 6.43 or later line, and `uams-web/patches-statamic-cms` pins an exact 6.43 release.
+**Why.** The version in use is on the 6.43 or later line, and `uams-web/patches-statamic-cms` pins an exact 6.43 release (`6.43.2`), so `^6.35` allowed older releases than any in use.
 
-**Rejected.** Keeping `^6.35`: it promises releases that nothing runs apart from the lowest-version job.
+**Rejected.** Keeping `^6.35`: it promises releases that nothing uses, tested only by the lowest-version job.
 
 **Companion.** `UAMS-Web/aether-scholarly#24`.
