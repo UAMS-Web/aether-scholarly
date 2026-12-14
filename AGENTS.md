@@ -69,3 +69,5 @@ A Statamic add-on (`uams-web/aether-scholarly`, namespace `UAMSWeb\Aether\Schola
 ### Repository skills
 
 None. Every skill in `.claude/skills/` and `.agents/skills/` is delivered by the sync, listed in [`.claude/sync-manifest.jsonc`](.claude/sync-manifest.jsonc), so none is edited here. That includes [`github-wiki`](.claude/skills/github-wiki/SKILL.md) and [`marketplace-review`](.claude/skills/marketplace-review/SKILL.md), Statamic's review of an add-on against its [marketplace submission guidelines](https://statamic.com/marketplace/submission-guidelines).
+
+This sentence has a mispeled word.
