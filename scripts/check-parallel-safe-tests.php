@@ -15,7 +15,7 @@ declare(strict_types=1);
  *
  * Five high-signal patterns are checked:
  *
- *   Rule A  -  `Storage::fake(`: reroots a disk to the shared, non-tokenized
+ *   Rule A  -  `Storage::fake(`: points a disk at the shared, non-tokenized
  *            `storage/framework/testing/disks/<name>` and `cleanDirectory()`s it,
  *            so a concurrent worker faking the same disk wipes this one's files.
  *   Rule B  -  `storage_path('…framework/testing…')` with no per-run uniqueness
