@@ -1,0 +1,48 @@
+{
+  "last-modified-date": {"value": 1766000000000},
+  "group": [
+    {
+      "work-summary": [
+        {
+          "title": {"title": {"value": "Obesity surgery outcomes at ten years"}},
+          "journal-title": {"value": "Annals of Surgery"},
+          "publication-date": {"year": {"value": "2021"}, "month": {"value": "06"}, "day": {"value": "15"}},
+          "external-ids": {"external-id": [
+            {"external-id-type": "pmid", "external-id-value": "34000001"},
+            {"external-id-type": "doi", "external-id-value": "10.1000/ABC.001"}
+          ]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "title": {"title": {"value": "A work known only by its DOI"}},
+          "journal-title": null,
+          "publication-date": {"year": {"value": "2019"}, "month": null, "day": null},
+          "external-ids": {"external-id": [
+            {"external-id-type": "doi", "external-id-value": "https://doi.org/10.1000/Only.Doi"},
+            {"external-id-type": "eid", "external-id-value": "2-s2.0-0000"}
+          ]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "title": {"title": {"value": "A work with no identifiers"}},
+          "publication-date": null,
+          "external-ids": {"external-id": []}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "title": null,
+          "external-ids": {"external-id": [{"external-id-type": "pmid", "external-id-value": "99999999"}]}
+        }
+      ]
+    }
+  ]
+}
