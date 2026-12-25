@@ -17,6 +17,7 @@ use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchPubmedCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchScopusCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchWebOfScienceCommand;
+use UAMSWeb\Aether\Scholarly\Console\Commands\ImportCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
 use UAMSWeb\Aether\Scholarly\Sources\PubmedClient;
@@ -64,6 +65,7 @@ class ServiceProvider extends AddonServiceProvider
         FetchPubmedCommand::class,
         FetchScopusCommand::class,
         FetchWebOfScienceCommand::class,
+        ImportCommand::class,
     ];
 
     /**

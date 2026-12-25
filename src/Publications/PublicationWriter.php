@@ -35,12 +35,13 @@ final readonly class PublicationWriter
      * @param  string  $source  The source handle, for example `orcid`.
      * @param  string  $researcherId  The id of the researcher entry the work belongs to.
      * @param  ?ResearcherScorer  $scorer  The researcher's scorer, or null to store every work as a candidate with no score.
+     * @param  bool  $matchTitle  Whether a work with no stored match by identifier is matched by a similar title, for a source that often has no identifier.
      * @return string One of the `CREATED`, `UPDATED`, `UNCHANGED` and `DISCARDED` constants.
      */
-    public function store(WorkRecord $work, string $source, string $researcherId, ?ResearcherScorer $scorer = null): string
+    public function store(WorkRecord $work, string $source, string $researcherId, ?ResearcherScorer $scorer = null, bool $matchTitle = false): string
     {
         // Add the source and the researcher to a publication that is already stored
-        $existing = $this->repository->find($work->pmid, $work->doi);
+        $existing = $this->repository->find($work->pmid, $work->doi) ?? ($matchTitle ? $this->repository->findByTitle($work->title) : null);
         if ($existing instanceof StoredEntry) {
             return $this->merge($existing, $source, $researcherId, $work, $scorer);
         }

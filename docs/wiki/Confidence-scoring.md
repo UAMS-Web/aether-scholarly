@@ -24,6 +24,10 @@ A rare surname matching counts for more than a common one: the score is lowered 
 
 A researcher with no confirmed works has nothing to compare with, so every candidate waits in the review queue without a score.
 
+## Imported files
+
+`scholarly:import` creates candidates from a BibTeX or CSV export. They skip scoring and are never approved automatically, so a namesake's papers in a researcher's export still meet a verifier. A work is merged into a stored publication by DOI, then PubMed id, then a similar title.
+
 ## Three bands
 
 | Band | When | What happens |
