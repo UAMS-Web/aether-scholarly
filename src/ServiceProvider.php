@@ -11,6 +11,7 @@ use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Query\Scopes\Filter;
 use Statamic\Tags\Tags;
+use Statamic\Widgets\Widget;
 use UAMSWeb\Aether\Scholarly\Actions\ApprovePublications;
 use UAMSWeb\Aether\Scholarly\Actions\RejectPublications;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
@@ -19,9 +20,11 @@ use UAMSWeb\Aether\Scholarly\Console\Commands\FetchScopusCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchWebOfScienceCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\ImportCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
+use UAMSWeb\Aether\Scholarly\Console\Commands\NotifyCommand;
 use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
 use UAMSWeb\Aether\Scholarly\Sources\PubmedClient;
 use UAMSWeb\Aether\Scholarly\Tags\Scholarly;
+use UAMSWeb\Aether\Scholarly\Widgets\PendingReviews;
 
 /**
  * Service provider for the add-on.
@@ -66,6 +69,7 @@ class ServiceProvider extends AddonServiceProvider
         FetchScopusCommand::class,
         FetchWebOfScienceCommand::class,
         ImportCommand::class,
+        NotifyCommand::class,
     ];
 
     /**
@@ -85,6 +89,15 @@ class ServiceProvider extends AddonServiceProvider
      */
     protected $scopes = [
         AwaitingMyReview::class,
+    ];
+
+    /**
+     * The dashboard widgets the add-on registers.
+     *
+     * @var list<class-string<Widget>>
+     */
+    protected $widgets = [
+        PendingReviews::class,
     ];
 
     /**

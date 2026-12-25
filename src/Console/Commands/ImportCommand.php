@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
 use UAMSWeb\Aether\Scholarly\Import\PublicationImporter;
+use UAMSWeb\Aether\Scholarly\Notifications\VerifierNotifier;
 
 /**
  * Imports a BibTeX or CSV export as candidate publications for one researcher.
@@ -73,6 +74,12 @@ final class ImportCommand extends Command
             $result['unchanged'],
             count($result['problems']),
         ));
+
+        // Tell verifiers about the new candidates, unless a daily digest will
+        $notifier = app(VerifierNotifier::class);
+        if ($notifier->immediate()) {
+            $notifier->sweep();
+        }
 
         return self::SUCCESS;
     }

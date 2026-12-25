@@ -157,6 +157,14 @@ tabs:
               display: Verified by
               max_items: 1
           -
+            handle: notified_at
+            field:
+              type: date
+              display: Notified at
+              time_enabled: true
+              read_only: true
+              instructions: When the verifier was told this candidate was waiting.
+          -
             handle: verified_at
             field:
               type: date

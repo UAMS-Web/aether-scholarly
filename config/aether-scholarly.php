@@ -57,4 +57,17 @@ return [
     // source off the same way.
     'wos_api_key' => env('WOS_API_KEY'),
 
+    // How verifiers hear about new candidate publications. `channels` switches each
+    // one: `mail` emails the verifier, `webhook` posts JSON to `webhook_url` (which has
+    // a `text` field for Slack and Teams), and `cp` shows the pending candidates in the
+    // Control Panel dashboard widget. `webhook_url` takes an address, or null for none.
+    // `digest` true sends one email and one webhook call per verifier for everything new,
+    // from `scholarly:notify`, which a host schedules once a day; false sends one per
+    // candidate as the fetch and import commands store it.
+    'notifications' => [
+        'channels' => ['mail' => true, 'webhook' => false, 'cp' => true],
+        'webhook_url' => env('SCHOLARLY_WEBHOOK_URL'),
+        'digest' => false,
+    ],
+
 ];
