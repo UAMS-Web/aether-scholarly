@@ -10,7 +10,9 @@ use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Tags\Tags;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
+use UAMSWeb\Aether\Scholarly\Console\Commands\FetchPubmedCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
+use UAMSWeb\Aether\Scholarly\Sources\PubmedClient;
 use UAMSWeb\Aether\Scholarly\Tags\Scholarly;
 
 /**
@@ -52,6 +54,7 @@ class ServiceProvider extends AddonServiceProvider
     protected $commands = [
         InstallCommand::class,
         FetchOrcidCommand::class,
+        FetchPubmedCommand::class,
     ];
 
     /**
@@ -68,6 +71,9 @@ class ServiceProvider extends AddonServiceProvider
      */
     public function bootAddon(): void
     {
+        // Share one PubMed client, so its request spacing holds across every researcher in a run
+        $this->app->singleton(PubmedClient::class);
+
         // Offer the publication blueprint to the host as `scholarly::publication`
         Blueprint::addNamespace('scholarly', __DIR__.'/../resources/blueprints');
 

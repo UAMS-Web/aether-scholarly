@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PubmedArticleSet>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID Version="1">31000001</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue>
+            <Volume>12</Volume>
+            <Issue>3</Issue>
+            <PubDate><Year>2020</Year><Month>Jun</Month><Day>15</Day></PubDate>
+          </JournalIssue>
+          <Title>Journal of Metabolic Surgery</Title>
+        </Journal>
+        <ArticleTitle>Gastric bypass and weight loss.</ArticleTitle>
+        <Pagination><MedlinePgn>201-209</MedlinePgn></Pagination>
+        <AuthorList>
+          <Author><LastName>McCoy</LastName><ForeName>Leonard M</ForeName><AffiliationInfo><Affiliation>Department of Surgery, Example University.</Affiliation></AffiliationInfo></Author>
+          <Author><LastName>Chapel</LastName><ForeName>Christine</ForeName></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList>
+        <ArticleId IdType="pubmed">31000001</ArticleId>
+        <ArticleId IdType="doi">10.1000/JMS.2020.201</ArticleId>
+      </ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID Version="1">31000002</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue><PubDate><MedlineDate>2019 Jun-Jul</MedlineDate></PubDate></JournalIssue>
+          <Title>Annals of Examples</Title>
+        </Journal>
+        <ArticleTitle>A record with no DOI and a group author.</ArticleTitle>
+        <AuthorList>
+          <Author><CollectiveName>The Example Consortium</CollectiveName></Author>
+        </AuthorList>
+      </Article>
+    </MedlineCitation>
+    <PubmedData>
+      <ArticleIdList><ArticleId IdType="pubmed">31000002</ArticleId></ArticleIdList>
+    </PubmedData>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <Article>
+        <ArticleTitle>An article with no PubMed id.</ArticleTitle>
+      </Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID Version="1">31000004</PMID>
+      <Article><Journal><Title>Nameless</Title></Journal></Article>
+    </MedlineCitation>
+  </PubmedArticle>
+  <PubmedArticle>
+    <MedlineCitation>
+      <PMID Version="1">31000003</PMID>
+      <Article>
+        <Journal>
+          <JournalIssue><PubDate><Year>2018</Year><Month>03</Month></PubDate></JournalIssue>
+          <Title>Numeric Month Quarterly</Title>
+        </Journal>
+        <ArticleTitle>A record with a numeric month.</ArticleTitle>
+      </Article>
+    </MedlineCitation>
+    <PubmedData><ArticleIdList><ArticleId IdType="doi">10.1000/num</ArticleId></ArticleIdList></PubmedData>
+  </PubmedArticle>
+</PubmedArticleSet>
