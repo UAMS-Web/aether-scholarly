@@ -52,10 +52,14 @@ final readonly class PublicationWriter
             'doi' => $work->doi,
             'journal' => $work->journal,
             'publication_date' => $work->publicationDate,
+            'volume' => $work->volume,
+            'issue' => $work->issue,
+            'pages' => $work->pages,
+            'authors' => $work->authors,
             'source_apis' => [$source],
             'researchers' => [$researcherId],
             'verification_status' => VerificationStatus::Candidate->value,
-        ], static fn (mixed $value): bool => $value !== null));
+        ], static fn (mixed $value): bool => $value !== null && $value !== []));
         $entry->save();
 
         return self::CREATED;

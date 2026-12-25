@@ -134,12 +134,14 @@ dlopen
 DOAU
 docaptions
 docblocks
+doesnt
 dofeed
 doublecheck
 driftingly
 dtaxonomy
 educationalcomplex
 educationtype
+efetch
 EFTYPE
 eget
 Elavon
@@ -153,6 +155,8 @@ enoent
 eperm
 esac
 escapeshellarg
+esearch
+esearchresult
 esrch
 Esummary
 eventvenue
@@ -163,6 +167,7 @@ Externship
 Fa'afafine
 facetwp
 fatals
+fcgi
 fieldset
 fieldsets
 fieldtype
@@ -255,6 +260,7 @@ htmx
 httpa
 httpv
 idhi
+idlist
 IDML
 IDOR
 ilivehealthy
@@ -321,6 +327,7 @@ maxresdefault
 MBASW
 mbstring
 medicalfacility
+medline
 metacharacter
 metacharacters
 metas
@@ -346,6 +353,7 @@ myrideforresearch
 mysqladmin
 mysqli
 narrowings
+ncbi
 nephrology
 nicename
 nightwatch
@@ -491,6 +499,8 @@ researcherid
 resizer
 resolv
 retailbuilding
+retmax
+retmode
 rrggbb
 rssfeed
 rtrim

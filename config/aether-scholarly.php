@@ -30,4 +30,9 @@ return [
     // list of collection handles, such as ['people', 'researchers'].
     'researcher_collections' => ['people'],
 
+    // The NCBI API key `scholarly:fetch-pubmed` sends. Without one PubMed allows 3
+    // requests a second and the command says so; with one it allows 10. Takes a
+    // string, or null for none. Read it from the environment, never commit it.
+    'pubmed_api_key' => env('SCHOLARLY_PUBMED_API_KEY'),
+
 ];
