@@ -1,0 +1,47 @@
+How the add-on decides whether a fetched publication belongs to a researcher, and what a verifier sees.
+
+## Two tiers
+
+- **A hard identifier is certain.** A work that `scholarly:fetch-orcid` reads from a researcher's ORCID record is matched by the ORCID iD, so it skips scoring and is stored with a confidence score of 1.
+- **A name search is scored.** A work that `scholarly:fetch-pubmed` finds by author string could belong to a namesake, so it is scored against what the researcher's confirmed works have in common.
+
+## What the score compares
+
+Each signal is a value from 0 to 1 against the researcher's confirmed works (the publications with the status `approved`):
+
+| Signal | What it measures |
+| --- | --- |
+| Co-authors | How many of the candidate's other authors also appear on confirmed works (three or more is a full match) |
+| Affiliation | Whether the researcher's byline affiliation matches one on a confirmed work |
+| MeSH terms | How many of the candidate's MeSH terms appear on confirmed works (three or more is a full match) |
+| Journal | Whether a confirmed work is in the same journal |
+| Years | Whether the year is inside the researcher's publishing years, falling to 0 ten years outside them |
+| Source agreement | Whether more than one source reports the work |
+
+The weights start from a prior (co-authors 0.35, affiliation 0.20, MeSH 0.20, journal 0.10, years 0.05, agreement 0.10). Once a researcher has at least two confirmed works and one rejected work, each signal's weight is how much higher confirmed works score on it than rejected ones, so a signal that does not separate the researcher from namesakes counts for nothing. With enough history (ten labeled works, of both kinds) the weighted score is calibrated, so 0.90 means about 90% of candidates scoring there were confirmed.
+
+A rare surname matching counts for more than a common one: the score is lowered by up to 30% as the surname becomes more common, and a surname at or above a commonness of 0.75 never auto-approves.
+
+A researcher with no confirmed works has nothing to compare with, so every candidate waits in the review queue without a score.
+
+## Three bands
+
+| Band | When | What happens |
+| --- | --- | --- |
+| Auto-approve | The score is at or above the researcher's `scholarly_auto_approve_threshold` and the surname is not common | The publication is stored as `approved` with the time and no verifier |
+| Review | Between the floor and the threshold, or the researcher has no threshold | The publication is stored as a `candidate` with its score |
+| Discard | Below `discard_floor` | The work is not stored |
+
+## Feedback
+
+- **A rejected publication stays rejected.** A later fetch of the same work adds its source and researcher to the stored publication and leaves the status alone.
+- **A confirmed publication enriches the next run.** Its co-authors, terms, journal, affiliation and year join the researcher's fingerprint the next time the researcher is fetched.
+- **A second source raises a queued candidate's score** when it reports the same work, and the candidate is approved if the new score reaches the threshold.
+
+## Settings
+
+| Setting | Where | Values | Default | Effect |
+| --- | --- | --- | --- | --- |
+| `scholarly_auto_approve_threshold` | Researcher entry | 0 to 1, or empty | empty | The score at or above which a publication is approved without review. Empty reviews every publication. |
+| `discard_floor` | `config/aether-scholarly.php` | 0 to 1 | `0.1` | The score below which a name-search candidate is dropped. |
+| `surname_prevalence` | `config/aether-scholarly.php` | A map of lowercased surname to people per million | empty | How common a surname is. An unlisted surname counts as rare. |

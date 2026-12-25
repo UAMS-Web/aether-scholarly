@@ -38,6 +38,11 @@ final class FetchOrcidCommand extends FetchSourceCommand
         return 'orcid';
     }
 
+    protected function anchored(): bool
+    {
+        return true;
+    }
+
     protected function identifierField(): string
     {
         return 'orcid_id';

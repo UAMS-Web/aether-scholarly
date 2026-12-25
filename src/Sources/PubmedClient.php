@@ -216,6 +216,15 @@ final class PubmedClient
             }
         }
 
+        // Read the MeSH descriptors the article is indexed with
+        $mesh = [];
+        foreach ($article->MedlineCitation->MeshHeadingList->MeshHeading ?? [] as $heading) {
+            $descriptor = self::text($heading->DescriptorName);
+            if ($descriptor !== null) {
+                $mesh[] = $descriptor;
+            }
+        }
+
         return new WorkRecord(
             $title,
             $pmid,
@@ -226,6 +235,7 @@ final class PubmedClient
             self::text($citation->Journal->JournalIssue->Issue),
             self::text($citation->Pagination->MedlinePgn),
             $authors,
+            $mesh,
         );
     }
 

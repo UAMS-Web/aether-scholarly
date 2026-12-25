@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Scholarly\Publications;
 
+use Illuminate\Support\Collection;
 use LogicException;
 use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
@@ -47,6 +48,36 @@ final class PublicationRepository
     {
         // Match on the PubMed id first, then fall back to the DOI
         return $this->findBy('pmid', $pmid) ?? $this->findBy('doi', $doi === null ? null : self::normalizeDoi($doi));
+    }
+
+    /**
+     * The stored publications that belong to a researcher.
+     *
+     * @param  string  $researcherId  The researcher entry id.
+     * @return list<StoredEntry> The publications whose `researchers` list holds the id, in any status.
+     *
+     * @throws LogicException When the host's entry query is not the Stache one.
+     */
+    public function forResearcher(string $researcherId): array
+    {
+        $query = Entry::query();
+        if (! $query instanceof EntryQueryBuilder) {
+            throw new LogicException('The publications lookup needs the Stache entry query builder, got '.$query::class.'.');
+        }
+
+        $query->where('collection', self::COLLECTION);
+
+        // Filter the list field in PHP, as a list is not a value the query compares
+        $found = [];
+        $all = $query->get();
+        foreach ($all instanceof Collection ? $all : [] as $publication) {
+            $researchers = $publication instanceof StoredEntry ? $publication->get('researchers') : null;
+            if ($publication instanceof StoredEntry && is_array($researchers) && in_array($researcherId, $researchers, true)) {
+                $found[] = $publication;
+            }
+        }
+
+        return $found;
     }
 
     /**

@@ -19,6 +19,10 @@
           <Author><LastName>Chapel</LastName><ForeName>Christine</ForeName></Author>
         </AuthorList>
       </Article>
+      <MeshHeadingList>
+        <MeshHeading><DescriptorName UI="D000001" MajorTopicYN="Y">Gastric Bypass</DescriptorName></MeshHeading>
+        <MeshHeading><DescriptorName UI="D000002" MajorTopicYN="N">Weight Loss</DescriptorName></MeshHeading>
+      </MeshHeadingList>
     </MedlineCitation>
     <PubmedData>
       <ArticleIdList>

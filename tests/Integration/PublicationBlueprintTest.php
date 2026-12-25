@@ -58,6 +58,7 @@ it('offers the publication blueprint with every Phase 1 field and its type', fun
     // Expect the fields #1 lists for Phase 1, each with the type it names
     expect($types)->toBe([
         'title' => 'text',
+        'mesh_terms' => 'taggable',
         'abstract' => 'textarea',
         'journal' => 'text',
         'volume' => 'text',
@@ -119,6 +120,6 @@ it('offers the researcher fields the later slices read', function (): void {
     $fieldset = Fieldset::find('scholarly::researcher') ?? throw new RuntimeException('The scholarly::researcher fieldset is not registered.');
     $handles = $fieldset->fields()->all()->keys()->all();
 
-    // Expect the identifier, verifier and last-fetched fields
-    expect($handles)->toBe(['orcid_id', 'pubmed_author_string', 'scholarly_verifier', 'scholarly_last_fetched']);
+    // Expect the identifier, verifier, auto-approve threshold and last-fetched fields
+    expect($handles)->toBe(['orcid_id', 'pubmed_author_string', 'scholarly_verifier', 'scholarly_auto_approve_threshold', 'scholarly_last_fetched']);
 });

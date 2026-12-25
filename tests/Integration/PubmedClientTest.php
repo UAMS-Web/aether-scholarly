@@ -68,6 +68,7 @@ it('reads the title, identifiers, journal, volume, issue, pages, date and author
             ['name' => 'Leonard M McCoy', 'affiliation' => 'Department of Surgery, Example University.'],
             ['name' => 'Christine Chapel', 'affiliation' => null],
         ],
+        meshTerms: ['Gastric Bypass', 'Weight Loss'],
     ));
 });
 
