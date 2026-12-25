@@ -75,6 +75,7 @@ it('offers the publication blueprint with every Phase 1 field and its type', fun
         'confidence_score' => 'float',
         'verification_status' => 'select',
         'verified_by' => 'users',
+        'notified_at' => 'date',
         'verified_at' => 'date',
     ]);
 });

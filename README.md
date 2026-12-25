@@ -40,6 +40,18 @@ A work found by a name search (`scholarly:fetch-pubmed`) is scored against what 
 
 The Scopus and Web of Science sources switch themselves off while their key is empty: the command writes one log line and one message saying so, fetches nothing and succeeds, so the other sources still run. A work from either is matched by the researcher's identifier, so it is a hard-identifier match and skips scoring, and the identifiers the source reports (`scopus:`, `wos:` and any `orcid:` cross-reference) are stored on the publication as `author_identifiers`. Each fetch reads at most 200 works for Scopus and 200 for Web of Science (four pages of 50).
 
+## Notifying verifiers
+
+A verifier hears about new candidate publications of the researchers they verify, set in `notifications` in `config/aether-scholarly.php`. Each notice names the researcher, the count pending for the verifier, each candidate's title, journal, year, authors and score, and a link to the review listing.
+
+| Channel | Setting | What it does |
+| --- | --- | --- |
+| Email | `channels.mail` | Emails the verifier. |
+| Webhook | `channels.webhook`, `webhook_url` | Posts the notice as JSON, with a `text` field for Slack and Teams receivers. |
+| Control Panel | `channels.cp` | The "Publications awaiting review" dashboard widget lists what is pending; add it from the dashboard. |
+
+A failing channel is logged and does not stop the others. `digest` set to true sends one email and one webhook call per verifier for everything new, from `php artisan scholarly:notify`, which the host schedules once a day. Otherwise the fetch and import commands notify as they store a candidate. A candidate is notified once: `notified_at` records it, so a repeat run does not repeat it.
+
 ## Importing a file
 
 `php artisan scholarly:import path/to/export.bib --researcher=<id>` (or `.csv`) imports a BibTeX or CSV export, such as one made from Google Scholar or a reference manager, as candidate publications for one researcher. Imported works are never scored or approved: each waits in the review queue. A work is merged into a stored publication, not added twice, when its DOI, then its PubMed id, then a similar title (90% of the letters and digits) matches. An entry or row that cannot be read is reported with its line and the rest still import. A CSV file needs a header row with a `title` column; `authors`, `year`, `journal`, `doi`, `pmid`, `volume`, `issue` and `pages` are read when present, and a row is one line.

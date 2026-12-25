@@ -7,6 +7,7 @@ namespace UAMSWeb\Aether\Scholarly\Console\Commands;
 use Illuminate\Console\Command;
 use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
+use UAMSWeb\Aether\Scholarly\Notifications\VerifierNotifier;
 use UAMSWeb\Aether\Scholarly\Publications\PublicationWriter;
 use UAMSWeb\Aether\Scholarly\Publications\WorkRecord;
 use UAMSWeb\Aether\Scholarly\Scoring\ScorerFactory;
@@ -156,6 +157,12 @@ abstract class FetchSourceCommand extends Command
             $malformed,
             $failed,
         ));
+
+        // Tell verifiers about the new candidates, unless a daily digest will
+        $notifier = app(VerifierNotifier::class);
+        if ($notifier->immediate()) {
+            $notifier->sweep();
+        }
 
         return $failed > 0 ? self::FAILURE : self::SUCCESS;
     }

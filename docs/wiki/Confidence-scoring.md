@@ -24,6 +24,10 @@ A rare surname matching counts for more than a common one: the score is lowered 
 
 A researcher with no confirmed works has nothing to compare with, so every candidate waits in the review queue without a score.
 
+## Notifying verifiers
+
+New candidates reach the verifier by email, a webhook and a Control Panel dashboard widget, each switched on or off in `notifications` in the configuration. With `digest` on, `scholarly:notify` sends one email and one webhook call per verifier for everything new, and the host schedules it daily. Each candidate is announced once. See the README for the settings.
+
 ## Imported files
 
 `scholarly:import` creates candidates from a BibTeX or CSV export. They skip scoring and are never approved automatically, so a namesake's papers in a researcher's export still meet a verifier. A work is merged into a stored publication by DOI, then PubMed id, then a similar title.
