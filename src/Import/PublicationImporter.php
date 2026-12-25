@@ -47,7 +47,7 @@ final readonly class PublicationImporter
             default => throw new InvalidArgumentException("The format must be bibtex or csv, got {$format}."),
         };
 
-        // Store each work as an unscored candidate, matching by title as well as identifier
+        // Store each work as a candidate with no score, matching by title as well as identifier
         $counts = [PublicationWriter::CREATED => 0, PublicationWriter::UPDATED => 0, PublicationWriter::UNCHANGED => 0];
         foreach ($read->works as $work) {
             $counts[$this->writer->store($work, self::SOURCE, $researcherId, null, true)]++;
