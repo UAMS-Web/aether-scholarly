@@ -5,12 +5,17 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\Scholarly;
 
 use Illuminate\Console\Command;
+use Statamic\Actions\Action;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Query\Scopes\Filter;
 use Statamic\Tags\Tags;
+use UAMSWeb\Aether\Scholarly\Actions\ApprovePublications;
+use UAMSWeb\Aether\Scholarly\Actions\RejectPublications;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
+use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
 use UAMSWeb\Aether\Scholarly\Tags\Scholarly;
 
 /**
@@ -52,6 +57,25 @@ class ServiceProvider extends AddonServiceProvider
     protected $commands = [
         InstallCommand::class,
         FetchOrcidCommand::class,
+    ];
+
+    /**
+     * The listing actions the add-on registers, which record a verifier's verdict.
+     *
+     * @var list<class-string<Action>>
+     */
+    protected $actions = [
+        ApprovePublications::class,
+        RejectPublications::class,
+    ];
+
+    /**
+     * The listing filters the add-on registers.
+     *
+     * @var list<class-string<Filter>>
+     */
+    protected $scopes = [
+        AwaitingMyReview::class,
     ];
 
     /**
