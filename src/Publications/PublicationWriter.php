@@ -73,6 +73,7 @@ final readonly class PublicationWriter
             'source_apis' => [$source],
             'researchers' => [$researcherId],
             'confidence_score' => $assessment?->score,
+            'confidence_breakdown' => $assessment?->toArray(),
             'verification_status' => $assessment?->band === Band::AutoApprove ? VerificationStatus::Approved->value : VerificationStatus::Candidate->value,
             'verified_at' => $assessment?->band === Band::AutoApprove ? now()->format('Y-m-d H:i') : null,
         ], static fn (mixed $value): bool => $value !== null && $value !== []));
@@ -109,6 +110,7 @@ final readonly class PublicationWriter
             $assessment = $scorer->assess($work, count(array_unique([...$sources, $source])));
             if ($assessment->score !== null) {
                 $entry->set('confidence_score', $assessment->score);
+                $entry->set('confidence_breakdown', $assessment->toArray());
             }
 
             if ($assessment->band === Band::AutoApprove) {

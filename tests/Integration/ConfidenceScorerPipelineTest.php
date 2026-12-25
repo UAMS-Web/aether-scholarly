@@ -356,3 +356,30 @@ it('drops and approves works through the fetch command by their scores', functio
         ->and($stored?->get('verification_status'))->toBe('approved')
         ->and($stored?->get('confidence_score'))->toBeGreaterThanOrEqual(0.5);
 });
+
+it('stores the breakdown with a scored candidate and a marker with a hard-identifier match', function (): void {
+    // Store a scored candidate and an anchored one
+    pipelineSeedConfirmed();
+    pipelineWriter()->store(pipelineWork('Breakdown match', '30', ['Christine Chapel'], 'Journal of Metabolic Surgery'), 'pubmed', 'leonard', pipelineScorer(false));
+    pipelineWriter()->store(new WorkRecord('Breakdown anchored', '31', null, 'Dermatology Today', '1990-01-01'), 'orcid', 'leonard', pipelineScorer(true));
+
+    $scored = pipelineByTitle('Breakdown match')?->get('confidence_breakdown');
+    $anchored = pipelineByTitle('Breakdown anchored')?->get('confidence_breakdown');
+    if (! is_array($scored)) {
+        throw new RuntimeException('The scored candidate has no breakdown.');
+    }
+
+    // Expect the signals for the first, and an anchored breakdown with none for the second
+    expect($scored['band'] ?? null)->toBe('auto_approve')
+        ->and($scored['anchored'] ?? null)->toBeFalse()
+        ->and(is_countable($scored['signals'] ?? null) ? count($scored['signals']) : 0)->toBe(6)
+        ->and($anchored)->toBe(['band' => 'auto_approve', 'anchored' => true, 'signals' => []]);
+});
+
+it('stores no breakdown when a candidate is stored without a scorer', function (): void {
+    // Store a candidate with no scorer
+    pipelineWriter()->store(pipelineWork('Breakdown without a scorer', '32', ['Christine Chapel'], 'Journal of Metabolic Surgery'), 'pubmed', 'leonard');
+
+    // Expect no breakdown and no score
+    expect(pipelineByTitle('Breakdown without a scorer')?->get('confidence_breakdown'))->toBeNull();
+});

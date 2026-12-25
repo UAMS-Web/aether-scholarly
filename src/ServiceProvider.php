@@ -23,6 +23,7 @@ use UAMSWeb\Aether\Scholarly\Console\Commands\FetchWebOfScienceCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\ImportCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\NotifyCommand;
+use UAMSWeb\Aether\Scholarly\Fieldtypes\ConfidenceFieldtype;
 use UAMSWeb\Aether\Scholarly\Fieldtypes\PublicationsFieldtype;
 use UAMSWeb\Aether\Scholarly\Modifiers\ScholarlyCitation;
 use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
@@ -110,6 +111,7 @@ class ServiceProvider extends AddonServiceProvider
      * @var list<class-string<Fieldtype>>
      */
     protected $fieldtypes = [
+        ConfidenceFieldtype::class,
         PublicationsFieldtype::class,
     ];
 
