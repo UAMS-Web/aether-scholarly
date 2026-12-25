@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\Scholarly\Tests;
 
 use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\File;
+use Statamic\Facades\Stache;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\Scholarly\ServiceProvider;
 
@@ -20,6 +22,43 @@ abstract class TestCase extends AddonTestCase
      * @var string Class name of this add-on's service provider.
      */
     protected string $addonServiceProvider = ServiceProvider::class;
+
+    /**
+     * The directory this test's Stache stores write to.
+     */
+    private string $stacheRoot = '';
+
+    /**
+     * Keep every Stache item a test saves in a directory of its own.
+     *
+     * Statamic's default store directories sit under one shared fixtures directory,
+     * so a collection one test saves is still there for the next, and parallel
+     * workers would write to the same files. The directory is unique per test and
+     * removed in `tearDown()`.
+     */
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Point each Stache store at this test's directory, one subdirectory per store
+        $this->stacheRoot = sys_get_temp_dir().'/scholarly-stache-'.uniqid('', true);
+        Stache::stores()->each(function ($store): void {
+            $store->directory($this->stacheRoot.'/'.$store->key());
+        });
+    }
+
+    /**
+     * Remove the Stache directory this test wrote to.
+     */
+    #[\Override]
+    protected function tearDown(): void
+    {
+        // Delete what the test saved, then let the framework tear down
+        File::deleteDirectory($this->stacheRoot);
+
+        parent::tearDown();
+    }
 
     /**
      * Give each parallel worker its own add-on manifest.
