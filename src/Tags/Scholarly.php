@@ -7,6 +7,7 @@ namespace UAMSWeb\Aether\Scholarly\Tags;
 use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
 use Statamic\Tags\Tags;
+use UAMSWeb\Aether\Scholarly\Citations\CitationFormatter;
 use UAMSWeb\Aether\Scholarly\Publications\PublicationRepository;
 use UAMSWeb\Aether\Scholarly\Publications\VerificationStatus;
 
@@ -51,7 +52,56 @@ final class Scholarly extends Tags
             return $this->parseNoResults();
         }
 
-        // Keep the approved publications linked to the researcher
+        // Sort, limit and reduce each approved publication to the fields a template receives
+        $rows = array_map(self::row(...), $this->limit($this->sort(self::approved($researcherId))));
+
+        return $rows === [] ? $this->parseNoResults() : $rows;
+    }
+
+    /**
+     * `{{ scholarly:feed researcher="..." limit="10" sort="publication_date:desc" style="apa" }}`
+     *
+     * Returns the approved publications of one researcher as a JSON string, with the
+     * fields `publications` returns plus `doi_url`, `formatted_authors` and `citation`
+     * in the `style` (`ama`, `apa` or `vancouver`, default `apa`). A researcher who is
+     * unknown or has none returns `[]`, and so does a style that is none of the three.
+     * The JSON escapes `<`, `>` and `&`, so it is safe inside a script element.
+     *
+     * @return string The JSON array.
+     */
+    public function feed(): string
+    {
+        $researcherId = $this->researcherId($this->params->get('researcher'));
+        $style = $this->params->get('style');
+        $style = is_string($style) ? strtolower($style) : CitationFormatter::APA;
+        if ($researcherId === null || ! in_array($style, CitationFormatter::STYLES, true)) {
+            return '[]';
+        }
+
+        // Each row is what a template receives, with the three formatted values
+        $formatter = new CitationFormatter;
+        $rows = [];
+        foreach ($this->limit($this->sort(self::approved($researcherId))) as $publication) {
+            $authors = $publication->get('authors');
+            $doi = $publication->get('doi');
+            $rows[] = self::row($publication) + [
+                'doi_url' => is_string($doi) && $doi !== '' ? 'https://doi.org/'.$doi : null,
+                'formatted_authors' => $formatter->authors(is_array($authors) ? $authors : [], $style),
+                'citation' => $formatter->format(CitationFormatter::dataOf($publication), $style),
+            ];
+        }
+
+        return json_encode($rows, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * The approved publications linked to a researcher.
+     *
+     * @param  string  $researcherId  The researcher entry id.
+     * @return list<StoredEntry> The publications that are approved, in storage order.
+     */
+    private static function approved(string $researcherId): array
+    {
         $found = [];
         foreach (Entry::whereCollection(PublicationRepository::COLLECTION) as $publication) {
             if ($publication instanceof StoredEntry
@@ -61,10 +111,7 @@ final class Scholarly extends Tags
             }
         }
 
-        // Sort, limit and reduce each to the fields a template receives
-        $rows = array_map(self::row(...), $this->limit($this->sort($found)));
-
-        return $rows === [] ? $this->parseNoResults() : $rows;
+        return $found;
     }
 
     /**

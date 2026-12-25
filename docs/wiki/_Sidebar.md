@@ -9,6 +9,7 @@
 
 - [Task guide](Task-guide.md)
 - [Confidence scoring](Confidence-scoring.md)
+- [Citations and the JSON feed](Citations-and-feed.md)
 
 **Troubleshooting**
 
