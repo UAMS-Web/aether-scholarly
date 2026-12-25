@@ -20,11 +20,16 @@ use UAMSWeb\Aether\Scholarly\Publications\ReviewQueue;
 final class PendingReviews extends Widget
 {
     /**
+     * The widget's title, also shown as its heading.
+     */
+    private const string HEADING = 'Publications awaiting review';
+
+    /**
      * The widget's title.
      *
      * @var string
      */
-    protected static $title = 'Publications awaiting review';
+    protected static $title = self::HEADING;
 
     /**
      * The most candidates the widget lists.
@@ -52,13 +57,19 @@ final class PendingReviews extends Widget
             $items .= '<li>'.e(is_string($title) ? $title : 'Untitled').'</li>';
         }
 
-        $link = e(VerifierNotifier::reviewLink());
+        // Style inline with inherited colors, as the Control Panel's stylesheet only carries the classes it uses
+        $list = $items === '' ? '' : '<ul style="list-style:disc;margin:0 0 .75rem;padding-left:1.25rem">'.$items.'</ul>';
 
         return new HtmlString(sprintf(
-            '<p>%d awaiting your review.</p><ul>%s</ul><p><a href="%s">Review publications</a></p>',
+            '<div style="border:1px solid color-mix(in srgb,currentColor 20%%,transparent);border-radius:.5rem;padding:1rem">'
+            .'<h2 style="font-size:1rem;font-weight:600;margin:0 0 .5rem">%s</h2>'
+            .'<p style="margin:0 0 .5rem">%d awaiting your review.</p>%s'
+            .'<p style="margin:0"><a href="%s" style="text-decoration:underline;text-underline-offset:2px">Review publications</a></p>'
+            .'</div>',
+            e(self::HEADING),
             $candidates->count(),
-            $items,
-            $link,
+            $list,
+            e(VerifierNotifier::reviewLink()),
         ));
     }
 }

@@ -28,6 +28,8 @@ A researcher with no confirmed works has nothing to compare with, so every candi
 
 New candidates reach the verifier by email, a webhook and a Control Panel dashboard widget, each switched on or off in `notifications` in the configuration. With `digest` on, `scholarly:notify` sends one email and one webhook call per verifier for everything new, and the host schedules it daily. Each candidate is announced once. See the README for the settings.
 
+The dashboard widget is added in the host's `config/statamic/cp.php`, as the entry `['type' => 'pending_reviews', 'width' => 50]` in the `widgets` array: the Statamic 6 dashboard has no control for adding one. It lists up to ten candidates the signed-in user may decide on, with a link to the publications listing, and shows nothing when the `cp` channel is off.
+
 ## Imported files
 
 `scholarly:import` creates candidates from a BibTeX or CSV export. They skip scoring and are never approved automatically, so a namesake's papers in a researcher's export still meet a verifier. A work is merged into a stored publication by DOI, then PubMed id, then a similar title.
