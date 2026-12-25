@@ -64,7 +64,7 @@ A verifier hears about new candidate publications of the researchers they verify
 | --- | --- | --- |
 | Email | `channels.mail` | Emails the verifier. |
 | Webhook | `channels.webhook`, `webhook_url` | Posts the notice as JSON, with a `text` field for Slack and Teams receivers. |
-| Control Panel | `channels.cp` | The "Publications awaiting review" dashboard widget lists what is pending; add it from the dashboard. |
+| Control Panel | `channels.cp` | The "Publications awaiting review" dashboard widget lists what the signed-in user may decide on. Statamic 6 reads the dashboard from the host's `config/statamic/cp.php`, so add `['type' => 'pending_reviews', 'width' => 50]` to its `widgets` array. |
 
 A failing channel is logged and does not stop the others. `digest` set to true sends one email and one webhook call per verifier for everything new, from `php artisan scholarly:notify`, which the host schedules once a day. Otherwise the fetch and import commands notify as they store a candidate. A candidate is notified once: `notified_at` records it, so a repeat run does not repeat it.
 

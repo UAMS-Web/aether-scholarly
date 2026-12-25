@@ -221,9 +221,25 @@ it("lists the signed-in verifier's pending candidates in the dashboard widget, a
 
     // Expect the one candidate, escaped, with the count and link, then nothing with the channel off
     expect($html)->toContain('1 awaiting your review.')
-        ->and($html)->toContain('Mine &lt;b&gt;bold&lt;/b&gt;')
+        ->and($html)->toContain('<h2')
+        ->and($html)->toContain('Publications awaiting review')
+        ->and($html)->toContain('<li>Mine &lt;b&gt;bold&lt;/b&gt;</li>')
+        ->and($html)->toContain('list-style:disc')
+        ->and($html)->toMatch('/<a href="[^"]*collections\/publications" style="[^"]*text-decoration:underline/')
         ->and($html)->not->toContain('Not mine')
         ->and($html)->toContain('collections/publications');
     config(['aether-scholarly.notifications.channels' => ['mail' => false, 'webhook' => false, 'cp' => false]]);
     expect((string) (new PendingReviews)->html())->toBe('');
+});
+
+it('shows no empty list in the dashboard widget when nothing is pending', function (): void {
+    // Sign in a verifier with no pending candidates
+    config(['aether-scholarly.notifications.channels' => ['mail' => false, 'webhook' => false, 'cp' => true]]);
+    $this->actingAs(noticeUser('chapel'));
+    $html = (string) (new PendingReviews)->html();
+
+    // Expect the count and the link, and no list element
+    expect($html)->toContain('0 awaiting your review.')
+        ->and($html)->toContain('Review publications')
+        ->and($html)->not->toContain('<ul');
 });
