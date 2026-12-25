@@ -6,7 +6,9 @@ namespace UAMSWeb\Aether\Scholarly;
 
 use Illuminate\Console\Command;
 use Statamic\Actions\Action;
+use Statamic\CP\Navigation\Nav as NavManager;
 use Statamic\Facades\Blueprint;
+use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Fieldset;
 use Statamic\Fields\Fieldtype;
 use Statamic\Modifiers\Modifier;
@@ -97,6 +99,15 @@ class ServiceProvider extends AddonServiceProvider
     ];
 
     /**
+     * The Control Panel routes the add-on registers.
+     *
+     * @var array{cp: string}
+     */
+    protected $routes = [
+        'cp' => __DIR__.'/../routes/cp.php',
+    ];
+
+    /**
      * The dashboard widgets the add-on registers.
      *
      * @var list<class-string<Widget>>
@@ -146,5 +157,14 @@ class ServiceProvider extends AddonServiceProvider
 
         // Offer the researcher fields to the host as the `scholarly::researcher` fieldset
         Fieldset::addNamespace('scholarly', __DIR__.'/../resources/fieldsets');
+
+        // Add the review page to the Control Panel navigation, for any user; the page lists only what they may decide on
+        Nav::extend(function (NavManager $nav): void {
+            // Set each property on its own statement, as the fluent getters return untyped values
+            $item = $nav->create('Review publications');
+            $item->section('Content');
+            $item->route('scholarly.review.index');
+            $item->icon('check-circle');
+        });
     }
 }
