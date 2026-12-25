@@ -27,6 +27,7 @@ use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\NotifyCommand;
 use UAMSWeb\Aether\Scholarly\Fieldtypes\ConfidenceFieldtype;
 use UAMSWeb\Aether\Scholarly\Fieldtypes\PublicationsFieldtype;
+use UAMSWeb\Aether\Scholarly\Http\Controllers\ImportController;
 use UAMSWeb\Aether\Scholarly\Modifiers\ScholarlyCitation;
 use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
 use UAMSWeb\Aether\Scholarly\Sources\PubmedClient;
@@ -165,6 +166,13 @@ class ServiceProvider extends AddonServiceProvider
             $item->section('Content');
             $item->route('scholarly.review.index');
             $item->icon('check-circle');
+
+            // The import page is for users who may edit publications
+            $import = $nav->create('Import publications');
+            $import->section('Content');
+            $import->route('scholarly.import.index');
+            $import->icon('upload-cloud');
+            $import->can(ImportController::PERMISSION);
         });
     }
 }

@@ -30,6 +30,40 @@ final readonly class PublicationImporter
     public function __construct(private PublicationWriter $writer, private BibtexParser $bibtex, private CsvParser $csv) {}
 
     /**
+     * The format a file name stands for.
+     *
+     * @param  string  $filename  The file name or path.
+     * @return ?string `bibtex` for `.bib`, `csv` for `.csv`, otherwise null.
+     */
+    public static function formatOf(string $filename): ?string
+    {
+        return match (strtolower(pathinfo($filename, PATHINFO_EXTENSION))) {
+            'bib' => 'bibtex',
+            'csv' => 'csv',
+            default => null,
+        };
+    }
+
+    /**
+     * Import a file's contents for a researcher, taking the format from the file name.
+     *
+     * The command and the Control Panel upload both call this, so they give the same result for the same file.
+     *
+     * @param  string  $filename  The file name, which must end in `.bib` or `.csv`.
+     * @param  string  $contents  The file's text.
+     * @param  string  $researcherId  The id of the researcher entry the works belong to.
+     * @return array{created: int, updated: int, unchanged: int, problems: list<string>} The counts, and a description of each entry or row that could not be read.
+     *
+     * @throws InvalidArgumentException When the file name does not end in `.bib` or `.csv`.
+     */
+    public function importFile(string $filename, string $contents, string $researcherId): array
+    {
+        $format = self::formatOf($filename) ?? throw new InvalidArgumentException('The file must end in .bib or .csv.');
+
+        return $this->import($contents, $format, $researcherId);
+    }
+
+    /**
      * Import a file's contents for a researcher.
      *
      * @param  string  $contents  The file's text.

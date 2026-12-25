@@ -34,12 +34,7 @@ final class ImportCommand extends Command
         $path = $this->argument('file');
         $path = is_string($path) ? $path : '';
 
-        $format = match (strtolower(pathinfo($path, PATHINFO_EXTENSION))) {
-            'bib' => 'bibtex',
-            'csv' => 'csv',
-            default => null,
-        };
-        if ($format === null) {
+        if (PublicationImporter::formatOf($path) === null) {
             $this->components->error('The file must end in .bib or .csv.');
 
             return self::FAILURE;
@@ -62,7 +57,7 @@ final class ImportCommand extends Command
         }
 
         // Import, then report each unreadable entry by line
-        $result = $importer->import($contents, $format, $id);
+        $result = $importer->importFile($path, $contents, $id);
         foreach ($result['problems'] as $problem) {
             $this->components->warn($problem);
         }
