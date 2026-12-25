@@ -40,6 +40,10 @@ A work found by a name search (`scholarly:fetch-pubmed`) is scored against what 
 
 The Scopus and Web of Science sources switch themselves off while their key is empty: the command writes one log line and one message saying so, fetches nothing and succeeds, so the other sources still run. A work from either is matched by the researcher's identifier, so it is a hard-identifier match and skips scoring, and the identifiers the source reports (`scopus:`, `wos:` and any `orcid:` cross-reference) are stored on the publication as `author_identifiers`. Each fetch reads at most 200 works for Scopus and 200 for Web of Science (four pages of 50).
 
+## Citations and the feed
+
+`{{ publication | scholarly_citation:apa }}` formats a publication as an AMA, APA (the default) or Vancouver citation, and `{{ scholarly:feed researcher="<id or slug>" style="apa" }}` prints a JSON array of a researcher's approved publications with `doi_url`, `formatted_authors` and `citation` added. The [citations page](docs/wiki/Citations-and-feed.md) has the formats and the parameters.
+
 ## Notifying verifiers
 
 A verifier hears about new candidate publications of the researchers they verify, set in `notifications` in `config/aether-scholarly.php`. Each notice names the researcher, the count pending for the verifier, each candidate's title, journal, year, authors and score, and a link to the review listing.

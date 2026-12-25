@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Statamic\Actions\Action;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
+use Statamic\Modifiers\Modifier;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Query\Scopes\Filter;
 use Statamic\Tags\Tags;
@@ -21,6 +22,7 @@ use UAMSWeb\Aether\Scholarly\Console\Commands\FetchWebOfScienceCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\ImportCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\NotifyCommand;
+use UAMSWeb\Aether\Scholarly\Modifiers\ScholarlyCitation;
 use UAMSWeb\Aether\Scholarly\Scopes\AwaitingMyReview;
 use UAMSWeb\Aether\Scholarly\Sources\PubmedClient;
 use UAMSWeb\Aether\Scholarly\Tags\Scholarly;
@@ -98,6 +100,15 @@ class ServiceProvider extends AddonServiceProvider
      */
     protected $widgets = [
         PendingReviews::class,
+    ];
+
+    /**
+     * The modifiers the add-on registers.
+     *
+     * @var list<class-string<Modifier>>
+     */
+    protected $modifiers = [
+        ScholarlyCitation::class,
     ];
 
     /**
