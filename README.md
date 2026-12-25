@@ -72,6 +72,8 @@ A failing channel is logged and does not stop the others. `digest` set to true s
 
 `php artisan scholarly:import path/to/export.bib --researcher=<id>` (or `.csv`) imports a BibTeX or CSV export, such as one made from Google Scholar or a reference manager, as candidate publications for one researcher. Imported works are never scored or approved: each waits in the review queue. A work is merged into a stored publication, not added twice, when its DOI, then its PubMed id, then a similar title (90% of the letters and digits) matches. An entry or row that cannot be read is reported with its line and the rest still import. A CSV file needs a header row with a `title` column; `authors`, `year`, `journal`, `doi`, `pmid`, `volume`, `issue` and `pages` are read when present, and a row is one line.
 
+`Import publications` in the Control Panel navigation does the same from a browser: choose a researcher and upload a `.bib` or `.csv` file (up to 5 MB). It calls the same importer as the command, so a file gives the same candidates, merges and unreadable-entry report either way, and the page shows the counts and each problem line. The page is for users who may edit publication entries (`edit publications entries`) and for super users; anyone else is refused and nothing is imported.
+
 ## Development
 
 - [Development guide](docs/DEVELOPMENT.md): the host application the add-on is exercised in, and the commands to run.

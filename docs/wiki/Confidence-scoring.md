@@ -32,6 +32,8 @@ New candidates reach the verifier by email, a webhook and a Control Panel dashbo
 
 `scholarly:import` creates candidates from a BibTeX or CSV export. They skip scoring and are never approved automatically, so a namesake's papers in a researcher's export still meet a verifier. A work is merged into a stored publication by DOI, then PubMed id, then a similar title.
 
+The `Import publications` page in the Control Panel takes the same files from a browser: choose the researcher, upload a `.bib` or `.csv` file (up to 5 MB) and read the counts and the unreadable entries on the page. It runs the same importer as the command and needs the permission to edit publication entries.
+
 ## Three bands
 
 | Band | When | What happens |
