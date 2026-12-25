@@ -1,0 +1,52 @@
+{
+  "metadata": {
+    "total": 51,
+    "page": 1,
+    "limit": 50
+  },
+  "hits": [
+    {
+      "uid": "WOS:000000000000001",
+      "title": "Gastric bypass and weight loss",
+      "types": [
+        "Article"
+      ],
+      "sourceTypes": [
+        "Article"
+      ],
+      "source": {
+        "sourceTitle": "Journal of Metabolic Surgery",
+        "publishYear": 2020,
+        "volume": "12",
+        "issue": "3",
+        "pages": {
+          "range": "201-209"
+        }
+      },
+      "names": {
+        "authors": [
+          {
+            "displayName": "McCoy, Leonard M",
+            "wosStandard": "McCoy, LM",
+            "researcherId": "A-1234-2008",
+            "orcid": "0000-0002-1825-0097"
+          },
+          {
+            "displayName": "Chapel, Christine",
+            "researcherId": "B-2345-2009"
+          }
+        ]
+      },
+      "identifiers": {
+        "doi": "10.1000/JMS.2020.201",
+        "pmid": "31000001"
+      }
+    },
+    {
+      "uid": "WOS:000000000000002",
+      "source": {
+        "publishYear": 2018
+      }
+    }
+  ]
+}

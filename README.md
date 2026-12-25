@@ -29,6 +29,17 @@ A work found by a name search (`scholarly:fetch-pubmed`) is scored against what 
 | `discard_floor` | `config/aether-scholarly.php` | `0.1` | Score below which a name-search candidate is dropped. |
 | `surname_prevalence` | `config/aether-scholarly.php` | empty | People per million by lowercased surname; a common surname lowers the score and never auto-approves. |
 
+## Sources
+
+| Command | Source | Matched by | Needs |
+| --- | --- | --- | --- |
+| `scholarly:fetch-orcid` | ORCID public API | `orcid_id` | nothing |
+| `scholarly:fetch-pubmed` | PubMed E-utilities | `pubmed_author_string` (a name search) | an optional `SCHOLARLY_PUBMED_API_KEY` |
+| `scholarly:fetch-scopus` | Scopus Search API | `scopus_author_id` | `SCOPUS_API_KEY` and an institutional subscription |
+| `scholarly:fetch-wos` | Web of Science Starter API | `wos_researcher_id` | `WOS_API_KEY` and an institutional subscription |
+
+The Scopus and Web of Science sources switch themselves off while their key is empty: the command writes one log line and one message saying so, fetches nothing and succeeds, so the other sources still run. A work from either is matched by the researcher's identifier, so it is a hard-identifier match and skips scoring, and the identifiers the source reports (`scopus:`, `wos:` and any `orcid:` cross-reference) are stored on the publication as `author_identifiers`. Each fetch reads at most 200 works for Scopus and 200 for Web of Science (four pages of 50).
+
 ## Development
 
 - [Development guide](docs/DEVELOPMENT.md): the host application the add-on is exercised in, and the commands to run.

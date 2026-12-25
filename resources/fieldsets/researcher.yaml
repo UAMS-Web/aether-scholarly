@@ -15,6 +15,20 @@ fields:
       display: PubMed author string
       instructions: 'The name as PubMed indexes it, for example mccoy lm. Used when there is no ORCID iD.'
   -
+    handle: scopus_author_id
+    field:
+      type: text
+      display: Scopus Author ID
+      instructions: 'Digits only. Used by scholarly:fetch-scopus when a Scopus API key is configured.'
+      validate:
+        - 'regex:/^\d+$/'
+  -
+    handle: wos_researcher_id
+    field:
+      type: text
+      display: Web of Science ResearcherID
+      instructions: 'For example A-1234-2008. Used by scholarly:fetch-wos when a Web of Science API key is configured.'
+  -
     handle: scholarly_verifier
     field:
       type: users

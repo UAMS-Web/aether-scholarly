@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "total": 51,
+    "page": 2,
+    "limit": 50
+  },
+  "hits": [
+    {
+      "uid": "WOS:000000000000003",
+      "title": "A record on page two",
+      "types": [
+        "Article"
+      ],
+      "sourceTypes": [
+        "Article"
+      ],
+      "source": {
+        "sourceTitle": "Journal of Metabolic Surgery",
+        "publishYear": 2017,
+        "volume": "12",
+        "issue": "3",
+        "pages": {
+          "range": "201-209"
+        }
+      },
+      "names": {
+        "authors": [
+          {
+            "displayName": "McCoy, Leonard M",
+            "researcherId": "A-1234-2008"
+          }
+        ]
+      },
+      "identifiers": {}
+    }
+  ]
+}

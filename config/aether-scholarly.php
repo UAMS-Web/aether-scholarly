@@ -46,4 +46,15 @@ return [
     // A surname not listed counts as rare.
     'surname_prevalence' => [],
 
+    // The Elsevier API key `scholarly:fetch-scopus` sends. It needs an institutional
+    // Scopus subscription. Takes a string, or null for none, which turns the source
+    // off: the command logs one line and fetches nothing. Read it from the
+    // environment, never commit it.
+    'scopus_api_key' => env('SCOPUS_API_KEY'),
+
+    // The Clarivate API key `scholarly:fetch-wos` sends. It needs an institutional
+    // Web of Science subscription. Takes a string, or null for none, which turns the
+    // source off the same way.
+    'wos_api_key' => env('WOS_API_KEY'),
+
 ];

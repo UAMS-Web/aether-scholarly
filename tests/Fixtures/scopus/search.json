@@ -1,0 +1,47 @@
+{
+  "search-results": {
+    "opensearch:totalResults": "3",
+    "entry": [
+      {
+        "dc:title": "Gastric bypass and weight loss",
+        "prism:publicationName": "Journal of Metabolic Surgery",
+        "prism:coverDate": "2020-06-15",
+        "prism:doi": "10.1000/JMS.2020.201",
+        "pubmed-id": "31000001",
+        "prism:volume": "12",
+        "prism:issueIdentifier": "3",
+        "prism:pageRange": "201-209",
+        "author": [
+          {
+            "authid": "57190000001",
+            "authname": "McCoy L.M.",
+            "orcid": "0000-0002-1825-0097",
+            "afid": [
+              {
+                "$": "60000001"
+              }
+            ]
+          },
+          {
+            "authid": "57190000002",
+            "authname": "Chapel C."
+          }
+        ]
+      },
+      {
+        "dc:title": "A record with no identifiers",
+        "prism:publicationName": "Surgery Letters",
+        "prism:coverDate": "2019-03-01",
+        "author": [
+          {
+            "authid": "57190000001",
+            "authname": "McCoy L.M."
+          }
+        ]
+      },
+      {
+        "prism:publicationName": "An entry without a title"
+      }
+    ]
+  }
+}

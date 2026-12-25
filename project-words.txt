@@ -22,6 +22,7 @@ administrativebuilding
 ADOAU
 aeiou
 Aenean
+afid
 agec
 AHAID
 akismet
@@ -48,6 +49,7 @@ Arrayable
 arthroplasty
 assertable
 augmentable
+authid
 authorizable
 autoloaded
 autoloading
@@ -80,6 +82,7 @@ captionizing
 cavhs
 checkdate
 civicstructure
+clarivate
 classmap
 clickjack
 clickjacking
@@ -147,6 +150,7 @@ eget
 Elavon
 elif
 elit
+elsevier
 emptycache
 encapsed
 endforeach

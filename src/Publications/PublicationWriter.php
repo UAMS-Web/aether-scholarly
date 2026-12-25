@@ -68,6 +68,7 @@ final readonly class PublicationWriter
             'pages' => $work->pages,
             'authors' => $work->authors,
             'mesh_terms' => $work->meshTerms,
+            'author_identifiers' => $work->authorIdentifiers,
             'source_apis' => [$source],
             'researchers' => [$researcherId],
             'confidence_score' => $assessment?->score,
