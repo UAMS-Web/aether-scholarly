@@ -20,6 +20,7 @@ final readonly class WorkRecord
      * @param  ?string  $pages  The page range, or null when the source reports none.
      * @param  list<array{name: string, affiliation: ?string}>  $authors  The authors in order, each with the affiliation the source gives, or none when the source lists no authors.
      * @param  list<string>  $meshTerms  The MeSH descriptors the source assigns, or none when it assigns none.
+     * @param  list<string>  $authorIdentifiers  The researcher's identifiers the source reports for the work, each as `scheme:value` such as `scopus:123` or `orcid:0000-0002-1825-0097`.
      */
     public function __construct(
         public string $title,
@@ -32,6 +33,7 @@ final readonly class WorkRecord
         public ?string $pages = null,
         public array $authors = [],
         public array $meshTerms = [],
+        public array $authorIdentifiers = [],
     ) {}
 
     /**

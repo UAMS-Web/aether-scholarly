@@ -1,0 +1,7 @@
+{
+  "service-error": {
+    "status": {
+      "statusCode": "INVALID_INPUT"
+    }
+  }
+}

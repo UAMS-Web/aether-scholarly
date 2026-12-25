@@ -2,7 +2,7 @@ How the add-on decides whether a fetched publication belongs to a researcher, an
 
 ## Two tiers
 
-- **A hard identifier is certain.** A work that `scholarly:fetch-orcid` reads from a researcher's ORCID record is matched by the ORCID iD, so it skips scoring and is stored with a confidence score of 1.
+- **A hard identifier is certain.** A work that `scholarly:fetch-orcid` reads from a researcher's ORCID record is matched by the ORCID iD, so it skips scoring and is stored with a confidence score of 1. Works from `scholarly:fetch-scopus` (Scopus Author ID) and `scholarly:fetch-wos` (Web of Science ResearcherID) are matched the same way. Each of those two sources needs an API key (`SCOPUS_API_KEY`, `WOS_API_KEY`) and an institutional subscription, and is skipped with one log line while its key is empty.
 - **A name search is scored.** A work that `scholarly:fetch-pubmed` finds by author string could belong to a namesake, so it is scored against what the researcher's confirmed works have in common.
 
 ## What the score compares

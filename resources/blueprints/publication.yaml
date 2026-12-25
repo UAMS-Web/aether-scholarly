@@ -86,6 +86,12 @@ tabs:
               display: DOI
               instructions: The secondary key for removing duplicates.
           -
+            handle: author_identifiers
+            field:
+              type: taggable
+              display: Author identifiers
+              instructions: 'The researcher''s identifiers a source reports for this work, as scheme:value, for example scopus:57190000001 or orcid:0000-0002-1825-0097.'
+          -
             handle: external_urls
             field:
               type: grid
@@ -123,6 +129,8 @@ tabs:
               options:
                 orcid: ORCID
                 pubmed: PubMed
+                scopus: Scopus
+                wos: Web of Science
           -
             handle: confidence_score
             field:
