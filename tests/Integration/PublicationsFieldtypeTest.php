@@ -7,6 +7,7 @@ use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Fieldset;
 use Statamic\Fields\Field;
+use UAMSWeb\Aether\Scholarly\Fieldtypes\ConfidenceFieldtype;
 use UAMSWeb\Aether\Scholarly\Fieldtypes\PublicationsFieldtype;
 
 /**
@@ -129,4 +130,21 @@ it('is registered with its handle and offered in the researcher fieldset', funct
     // Expect the handle, and the field in the fieldset
     expect(PublicationsFieldtype::handle())->toBe('scholarly_publications')
         ->and($field instanceof Field ? $field->type() : null)->toBe('scholarly_publications');
+});
+
+it('keeps a stored confidence breakdown as it is, and drops anything that is not one', function (): void {
+    // The fieldtype as a field of a publication
+    $field = new Field('confidence_breakdown', ['type' => 'scholarly_confidence']);
+    $fieldtype = $field->fieldtype();
+    if (! $fieldtype instanceof ConfidenceFieldtype) {
+        throw new RuntimeException('The field did not resolve to the fieldtype.');
+    }
+
+    $breakdown = ['band' => 'queue', 'anchored' => false, 'signals' => []];
+
+    // Expect a breakdown to pass through both ways, so saving in the Control Panel does not change it, and other values to become null
+    expect(json_encode($fieldtype->preProcess($breakdown)))->toBe(json_encode($breakdown))
+        ->and(json_encode($fieldtype->process($breakdown)))->toBe(json_encode($breakdown))
+        ->and(json_encode($fieldtype->preProcess('text')))->toBe('null')
+        ->and(json_encode($fieldtype->process(null)))->toBe('null');
 });

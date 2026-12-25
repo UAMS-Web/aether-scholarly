@@ -165,7 +165,7 @@ it('never auto-approves a common surname, and scores it lower than a rare one', 
 
 it('skips scoring for a hard-identifier match', function (): void {
     // Expect a certain score for a work that scores nothing on the model
-    expect(scoringScorer(null, 0.0, true)->assess(scoringNamesake(), 1))->toEqual(new Assessment(1.0, Band::Queue))
+    expect(scoringScorer(null, 0.0, true)->assess(scoringNamesake(), 1))->toEqual(new Assessment(1.0, Band::Queue, [], true))
         ->and(scoringScorer(0.9, 0.9, true)->assess(scoringNamesake(), 1)->band)->toBe(Band::AutoApprove);
 });
 
@@ -207,4 +207,52 @@ it('keeps the raw score without enough labeled history or without both labels', 
     expect($few->calibrate(0.42))->toBe(0.42)
         ->and($single->calibrate(0.42))->toBe(0.42)
         ->and(Calibrator::identity()->calibrate(0.7))->toBe(0.7);
+});
+
+it('breaks a score into signals that sum to the raw score, strongest first, each with a reason', function (): void {
+    // Explain the matching candidate and read the raw score
+    $scorer = scoringScorer(0.5, 0.4);
+    $rows = $scorer->breakdown(scoringMatch(), 3);
+    $contributions = array_column($rows, 'contribution');
+
+    // Expect every signal once, in descending order, summing to the raw score within rounding
+    expect(array_column($rows, 'signal'))->toHaveCount(6)
+        ->and($contributions)->toBe(array_values(collect($contributions)->sortDesc()->all()))
+        ->and(array_sum($contributions))->toEqualWithDelta($scorer->raw(scoringMatch(), 3), 0.001)
+        ->and($rows[0]['signal'])->toBe('coauthors')
+        ->and($rows[0]['label'])->toBe('Co-authors')
+        ->and($rows[0]['reason'])->toBe('2 known co-authors appear.');
+});
+
+it('words the reason for each signal from what matched', function (): void {
+    // Explain a match and a namesake
+    $match = array_column(scoringScorer(0.5)->breakdown(scoringMatch(), 1), 'reason', 'signal');
+    $namesake = array_column(scoringScorer(0.5)->breakdown(scoringNamesake(), 2), 'reason', 'signal');
+
+    // Expect the reasons to name the counts and the misses
+    expect($match['affiliation'])->toBe('The affiliation matches a known one.')
+        ->and($match['mesh'])->toBe('2 known MeSH terms appear.')
+        ->and($match['journal'])->toBe('A journal the researcher has published in.')
+        ->and($match['temporal'])->toBe('1 year outside the years the researcher has published in.')
+        ->and($match['agreement'])->toBe('Only one source reports it.')
+        ->and($namesake['coauthors'])->toBe('No known co-authors appear.')
+        ->and($namesake['affiliation'])->toBe('No known affiliation matches.')
+        ->and($namesake['mesh'])->toBe('No known MeSH terms appear.')
+        ->and($namesake['journal'])->toBe('Not a journal the researcher has published in.')
+        ->and($namesake['temporal'])->toBe('29 years outside the years the researcher has published in.')
+        ->and($namesake['agreement'])->toBe('2 sources report it.');
+});
+
+it('carries the breakdown on a scored assessment, and none on a hard-identifier match', function (): void {
+    // Assess the same candidate with and without a hard identifier
+    $scored = scoringScorer(0.5)->assess(scoringMatch(), 1);
+    $anchored = scoringScorer(0.5, 0.0, true)->assess(scoringMatch(), 1);
+
+    // Expect six signals for the first, and an anchored empty breakdown for the second
+    expect($scored->breakdown)->toHaveCount(6)
+        ->and($scored->anchored)->toBeFalse()
+        ->and($scored->toArray()['band'])->toBe($scored->band->value)
+        ->and($anchored->breakdown)->toBe([])
+        ->and($anchored->anchored)->toBeTrue()
+        ->and($anchored->toArray())->toBe(['band' => 'auto_approve', 'anchored' => true, 'signals' => []]);
 });

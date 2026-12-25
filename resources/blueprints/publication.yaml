@@ -139,6 +139,12 @@ tabs:
               display: Confidence score
               instructions: The probability from 0 to 1 that the publication belongs to the researcher. A hard-identifier match scores 1.
           -
+            handle: confidence_breakdown
+            field:
+              type: scholarly_confidence
+              display: Why this score
+              instructions: What each signal contributed to the score. Read only.
+          -
             handle: verification_status
             field:
               type: select

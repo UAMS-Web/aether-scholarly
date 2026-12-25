@@ -40,6 +40,10 @@ New candidates reach the verifier by email, a webhook and a Control Panel dashbo
 | Review | Between the floor and the threshold, or the researcher has no threshold | The publication is stored as a `candidate` with its score |
 | Discard | Below `discard_floor` | The work is not stored |
 
+## The score breakdown
+
+Each scored publication stores `confidence_breakdown`: its band, whether a hard identifier matched, and one row per signal with its label, match value from 0 to 1, weight, contribution and a one-line reason. The contributions add up to the raw score, which calibration then turns into the stored `confidence_score`. The Control Panel shows the rows in the `Why this score` field, strongest first, and says so instead when a hard identifier matched. A candidate with no score has no breakdown.
+
 ## Feedback
 
 - **A rejected publication stays rejected.** A later fetch of the same work adds its source and researcher to the stored publication and leaves the status alone.

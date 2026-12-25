@@ -44,6 +44,10 @@ The Scopus and Web of Science sources switch themselves off while their key is e
 
 `{{ publication | scholarly_citation:apa }}` formats a publication as an AMA, APA (the default) or Vancouver citation, and `{{ scholarly:feed researcher="<id or slug>" style="apa" }}` prints a JSON array of a researcher's approved publications with `doi_url`, `formatted_authors` and `citation` added. The [citations page](docs/wiki/Citations-and-feed.md) has the formats and the parameters.
 
+## The score breakdown
+
+A candidate's `Why this score` field in the Control Panel shows its band (auto-approved, needs review or below the discard floor) and what each signal contributed to the score, with a one-line reason such as "2 known co-authors appear". The signals are co-authors, affiliation, MeSH terms, journal, publication years and source agreement, listed strongest first; the contributions add up to the score before calibration. A work matched by a hard identifier says so and shows no breakdown. The breakdown is stored in `confidence_breakdown` when the work is scored, so a publication stored before the field existed shows none until a fetch scores it again.
+
 ## The publications field
 
 The `scholarly::researcher` fieldset includes a read-only `scholarly_publications` field. On a researcher's entry it shows a badge with the number of approved publications, the five most recent (title, journal and year) and a link to the publications list. It stores nothing. Add the fieldset to the researcher blueprint, or add a field of type `scholarly_publications` to it by hand.

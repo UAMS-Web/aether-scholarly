@@ -73,6 +73,7 @@ it('offers the publication blueprint with every Phase 1 field and its type', fun
         'researchers' => 'entries',
         'source_apis' => 'select',
         'confidence_score' => 'float',
+        'confidence_breakdown' => 'scholarly_confidence',
         'verification_status' => 'select',
         'verified_by' => 'users',
         'notified_at' => 'date',
