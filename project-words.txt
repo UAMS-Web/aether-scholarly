@@ -164,6 +164,7 @@ Fa'afafine
 facetwp
 fatals
 fieldset
+fieldsets
 fieldtype
 fieldtype's
 fieldtypes

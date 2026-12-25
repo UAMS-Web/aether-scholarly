@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Scholarly;
 
+use Illuminate\Console\Command;
+use Statamic\Facades\Blueprint;
+use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 
 /**
  * Service provider for the add-on.
@@ -38,10 +42,23 @@ class ServiceProvider extends AddonServiceProvider
     ];
 
     /**
+     * The Artisan commands the add-on registers.
+     *
+     * @var list<class-string<Command>>
+     */
+    protected $commands = [
+        InstallCommand::class,
+    ];
+
+    /**
      * Boot the add-on once Statamic has booted.
      */
     public function bootAddon(): void
     {
-        // Register the add-on's behavior here
+        // Offer the publication blueprint to the host as `scholarly::publication`
+        Blueprint::addNamespace('scholarly', __DIR__.'/../resources/blueprints');
+
+        // Offer the researcher fields to the host as the `scholarly::researcher` fieldset
+        Fieldset::addNamespace('scholarly', __DIR__.'/../resources/fieldsets');
     }
 }
