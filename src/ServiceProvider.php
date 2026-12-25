@@ -8,8 +8,10 @@ use Illuminate\Console\Command;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
+use Statamic\Tags\Tags;
 use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
+use UAMSWeb\Aether\Scholarly\Tags\Scholarly;
 
 /**
  * Service provider for the add-on.
@@ -50,6 +52,15 @@ class ServiceProvider extends AddonServiceProvider
     protected $commands = [
         InstallCommand::class,
         FetchOrcidCommand::class,
+    ];
+
+    /**
+     * The tags the add-on registers.
+     *
+     * @var list<class-string<Tags>>
+     */
+    protected $tags = [
+        Scholarly::class,
     ];
 
     /**
