@@ -15,6 +15,10 @@ final readonly class WorkRecord
      * @param  ?string  $doi  The DOI in its normalized form, or null when the source reports none.
      * @param  ?string  $journal  The journal title, or null when the source reports none.
      * @param  ?string  $publicationDate  The date as `YYYY-MM-DD`, or null when the source reports no year.
+     * @param  ?string  $volume  The journal volume, or null when the source reports none.
+     * @param  ?string  $issue  The journal issue, or null when the source reports none.
+     * @param  ?string  $pages  The page range, or null when the source reports none.
+     * @param  list<array{name: string, affiliation: ?string}>  $authors  The authors in order, each with the affiliation the source gives, or none when the source lists no authors.
      */
     public function __construct(
         public string $title,
@@ -22,6 +26,10 @@ final readonly class WorkRecord
         public ?string $doi,
         public ?string $journal,
         public ?string $publicationDate,
+        public ?string $volume = null,
+        public ?string $issue = null,
+        public ?string $pages = null,
+        public array $authors = [],
     ) {}
 
     /**
