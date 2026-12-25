@@ -139,6 +139,37 @@ final class PublicationRepository
     }
 
     /**
+     * The approved publications of a researcher, newest first.
+     *
+     * @param  string  $researcherId  The researcher entry id.
+     * @return list<StoredEntry> The approved publications, those without a date last.
+     *
+     * @throws LogicException When the host's entry query is not the Stache one.
+     */
+    public function approvedFor(string $researcherId): array
+    {
+        // Keep the approved ones, dated first and newest first
+        $dated = [];
+        $undated = [];
+        foreach ($this->forResearcher($researcherId) as $publication) {
+            if ($publication->get('verification_status') !== VerificationStatus::Approved->value) {
+                continue;
+            }
+
+            $date = $publication->get('publication_date');
+            if (is_string($date) && $date !== '') {
+                $dated[] = [$date, $publication];
+            } else {
+                $undated[] = $publication;
+            }
+        }
+
+        usort($dated, static fn (array $a, array $b): int => strcmp($b[0], $a[0]));
+
+        return [...array_column($dated, 1), ...$undated];
+    }
+
+    /**
      * Find a publication by one identifier field.
      *
      * @param  string  $field  The identifier field to match.

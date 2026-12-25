@@ -44,6 +44,10 @@ The Scopus and Web of Science sources switch themselves off while their key is e
 
 `{{ publication | scholarly_citation:apa }}` formats a publication as an AMA, APA (the default) or Vancouver citation, and `{{ scholarly:feed researcher="<id or slug>" style="apa" }}` prints a JSON array of a researcher's approved publications with `doi_url`, `formatted_authors` and `citation` added. The [citations page](docs/wiki/Citations-and-feed.md) has the formats and the parameters.
 
+## The publications field
+
+The `scholarly::researcher` fieldset includes a read-only `scholarly_publications` field. On a researcher's entry it shows a badge with the number of approved publications, the five most recent (title, journal and year) and a link to the publications list. It stores nothing. Add the fieldset to the researcher blueprint, or add a field of type `scholarly_publications` to it by hand.
+
 ## Notifying verifiers
 
 A verifier hears about new candidate publications of the researchers they verify, set in `notifications` in `config/aether-scholarly.php`. Each notice names the researcher, the count pending for the verifier, each candidate's title, journal, year, authors and score, and a link to the review listing.

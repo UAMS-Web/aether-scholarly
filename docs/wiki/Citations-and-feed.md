@@ -19,6 +19,10 @@ For one publication with two authors, the three styles read:
 - AMA keeps the first three authors and adds `et al` above six. Vancouver keeps the first six. APA keeps up to 20, then 19, an ellipsis and the last.
 - Journal names print as stored, and are never abbreviated.
 
+## The publications field
+
+The researcher fieldset's read-only `scholarly_publications` field summarizes a researcher's approved publications in the Control Panel: a badge with the count, the five most recent with journal and year, and a link to the publications list. It stores nothing, so it adds no data to the entry.
+
 ## The `scholarly:feed` tag
 
 `{{ scholarly:feed researcher="ada-lovelace" style="apa" limit="10" sort="publication_date:desc" }}` prints a JSON array of the researcher's approved publications. The researcher is an entry id or slug. Each item has the fields `scholarly:publications` gives (`title`, `journal`, `publication_date`, `authors`, `doi`, `pmid`, `external_urls`) plus `doi_url`, `formatted_authors` and `citation`, the last two in the `style`. An unknown researcher, a researcher with nothing approved and an unknown style print `[]`. The JSON escapes `<`, `>` and `&`, so it is safe inside a script element.

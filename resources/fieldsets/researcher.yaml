@@ -42,6 +42,12 @@ fields:
       display: Auto-approve threshold
       instructions: 'A score from 0 to 1. A publication scoring at or above it is approved without review. Leave empty to review every publication.'
   -
+    handle: scholarly_publications
+    field:
+      type: scholarly_publications
+      display: Approved publications
+      instructions: The researcher's approved publications. Read only.
+  -
     handle: scholarly_last_fetched
     field:
       type: date
