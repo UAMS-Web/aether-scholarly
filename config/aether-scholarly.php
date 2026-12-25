@@ -25,6 +25,9 @@ declare(strict_types=1);
 
 return [
 
-    // 'some_key' => 'default',
+    // The handles of the collections whose entries are researchers, each with an
+    // `orcid_id` field. `scholarly:fetch-orcid` reads every entry of each. Takes a
+    // list of collection handles, such as ['people', 'researchers'].
+    'researcher_collections' => ['people'],
 
 ];
