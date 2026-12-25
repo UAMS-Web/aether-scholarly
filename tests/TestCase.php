@@ -42,10 +42,24 @@ abstract class TestCase extends AddonTestCase
         parent::setUp();
 
         // Point each Stache store at this test's directory, one subdirectory per store
-        $this->stacheRoot = sys_get_temp_dir().'/scholarly-stache-'.uniqid('', true);
         Stache::stores()->each(function ($store): void {
-            $store->directory($this->stacheRoot.'/'.$store->key());
+            $store->directory($this->stacheRoot().'/'.$store->key());
         });
+    }
+
+    /**
+     * The directory this test's Stache stores and search indexes write to.
+     *
+     * @return string The absolute path, unique to this test.
+     */
+    protected function stacheRoot(): string
+    {
+        // Fix the directory the first time it is asked for, which is while the application is configured
+        if ($this->stacheRoot === '') {
+            $this->stacheRoot = sys_get_temp_dir().'/scholarly-stache-'.uniqid('', true);
+        }
+
+        return $this->stacheRoot;
     }
 
     /**
@@ -114,6 +128,13 @@ abstract class TestCase extends AddonTestCase
         if ($path !== null) {
             $app['config']->set('cache.stores.outpost.path', $path);
         }
+
+        // Keep every local search index in this test's directory, the Control Panel index
+        // Statamic adds without configuration included. Saving an entry updates the indexes,
+        // and an index's `save()` creates its directory with an exists check followed by a plain
+        // `mkdir()`, so parallel workers sharing the skeleton's `storage/statamic/search` can both
+        // pass the check and the loser fails with "File exists" (#68).
+        $app['config']->set('statamic.search.drivers.local.path', $this->stacheRoot().'/search');
     }
 
     /**
