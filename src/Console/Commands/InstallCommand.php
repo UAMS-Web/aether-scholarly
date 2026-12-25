@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Scholarly\Console\Commands;
 
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
+use Statamic\Entries\Collection as StoredCollection;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Collection;
 use UAMSWeb\Aether\Scholarly\Publications\PublicationRepository;
@@ -18,18 +21,10 @@ use UAMSWeb\Aether\Scholarly\Publications\PublicationRepository;
  * add-on cannot declare either in code. The command writes each one only when it
  * is missing, so it is safe to run again and never overwrites a host's edits.
  */
+#[Description('Create the publications collection and its blueprint where they are missing')]
+#[Signature('scholarly:install')]
 final class InstallCommand extends Command
 {
-    /**
-     * @var string
-     */
-    protected $signature = 'scholarly:install';
-
-    /**
-     * @var string
-     */
-    protected $description = 'Create the publications collection and its blueprint where they are missing';
-
     /**
      * Create the collection and its blueprint when they are missing.
      *
@@ -39,7 +34,10 @@ final class InstallCommand extends Command
     {
         // Create the collection that holds every fetched publication, unless it exists
         if (Collection::findByHandle(PublicationRepository::COLLECTION) === null) {
-            Collection::make(PublicationRepository::COLLECTION)->title('Publications')->save();
+            $collection = new StoredCollection;
+            $collection->handle(PublicationRepository::COLLECTION);
+            $collection->title('Publications');
+            $collection->save();
             $this->components->info('Created the publications collection.');
         } else {
             $this->components->info('The publications collection already exists.');

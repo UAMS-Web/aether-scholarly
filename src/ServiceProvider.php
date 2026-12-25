@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\Scholarly;
 
+use Illuminate\Console\Command;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
@@ -43,7 +44,7 @@ class ServiceProvider extends AddonServiceProvider
     /**
      * The Artisan commands the add-on registers.
      *
-     * @var list<class-string>
+     * @var list<class-string<Command>>
      */
     protected $commands = [
         InstallCommand::class,

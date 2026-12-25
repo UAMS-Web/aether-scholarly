@@ -17,8 +17,13 @@ it('has exactly the candidate, approved and rejected states', function (): void 
     expect($values)->toBe(['candidate', 'approved', 'rejected']);
 });
 
-it('reads a stored value back as its case and refuses an unknown one', function (): void {
+it('reads a stored value back as its case and refuses an unknown one', function (string $stored, ?VerificationStatus $expected): void {
     // Expect a stored value to resolve to its case, and a value outside the set to resolve to none
-    expect(VerificationStatus::tryFrom('approved'))->toBe(VerificationStatus::Approved)
-        ->and(VerificationStatus::tryFrom('pending'))->toBeNull();
-});
+    expect(VerificationStatus::tryFrom($stored))->toBe($expected);
+})->with([
+    'candidate' => ['candidate', VerificationStatus::Candidate],
+    'approved' => ['approved', VerificationStatus::Approved],
+    'rejected' => ['rejected', VerificationStatus::Rejected],
+    'unknown' => ['pending', null],
+    'different case' => ['Approved', null],
+]);
