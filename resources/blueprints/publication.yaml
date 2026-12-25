@@ -1,0 +1,149 @@
+title: Publication
+tabs:
+  main:
+    display: Main
+    sections:
+      -
+        fields:
+          -
+            handle: title
+            field:
+              type: text
+              display: Title
+              validate:
+                - required
+          -
+            handle: abstract
+            field:
+              type: textarea
+              display: Abstract
+          -
+            handle: journal
+            field:
+              type: text
+              display: Journal
+          -
+            handle: volume
+            field:
+              type: text
+              display: Volume
+              width: 33
+          -
+            handle: issue
+            field:
+              type: text
+              display: Issue
+              width: 33
+          -
+            handle: pages
+            field:
+              type: text
+              display: Pages
+              width: 33
+          -
+            handle: publication_date
+            field:
+              type: date
+              display: Publication date
+          -
+            handle: authors
+            field:
+              type: grid
+              display: Authors
+              add_row: Add author
+              fields:
+                -
+                  handle: name
+                  field:
+                    type: text
+                    display: Name
+                -
+                  handle: affiliation
+                  field:
+                    type: text
+                    display: Affiliation
+  identifiers:
+    display: Identifiers
+    sections:
+      -
+        fields:
+          -
+            handle: pmid
+            field:
+              type: text
+              display: PubMed ID
+              instructions: The primary key for removing duplicates.
+          -
+            handle: doi
+            field:
+              type: text
+              display: DOI
+              instructions: The secondary key for removing duplicates.
+          -
+            handle: external_urls
+            field:
+              type: grid
+              display: External links
+              add_row: Add link
+              fields:
+                -
+                  handle: label
+                  field:
+                    type: text
+                    display: Label
+                -
+                  handle: url
+                  field:
+                    type: text
+                    input_type: url
+                    display: URL
+  verification:
+    display: Verification
+    sections:
+      -
+        fields:
+          -
+            handle: researchers
+            field:
+              type: entries
+              display: Researchers
+              instructions: The researcher profiles this publication belongs to.
+          -
+            handle: source_apis
+            field:
+              type: select
+              display: Sources
+              multiple: true
+              options:
+                orcid: ORCID
+                pubmed: PubMed
+          -
+            handle: confidence_score
+            field:
+              type: float
+              display: Confidence score
+              instructions: A score from 0 to 1. Phase 1 leaves it empty.
+          -
+            handle: verification_status
+            field:
+              type: select
+              display: Verification status
+              default: candidate
+              validate:
+                - required
+              options:
+                candidate: Candidate
+                approved: Approved
+                rejected: Rejected
+          -
+            handle: verified_by
+            field:
+              type: users
+              display: Verified by
+              max_items: 1
+          -
+            handle: verified_at
+            field:
+              type: date
+              display: Verified at
+              time_enabled: true

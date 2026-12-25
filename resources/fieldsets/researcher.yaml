@@ -1,0 +1,30 @@
+title: Researcher
+fields:
+  -
+    handle: orcid_id
+    field:
+      type: text
+      display: ORCID iD
+      instructions: 'Four groups of four digits, for example 0000-0002-1825-0097. The last character may be X.'
+      validate:
+        - 'regex:/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/'
+  -
+    handle: pubmed_author_string
+    field:
+      type: text
+      display: PubMed author string
+      instructions: 'The name as PubMed indexes it, for example mccoy lm. Used when there is no ORCID iD.'
+  -
+    handle: scholarly_verifier
+    field:
+      type: users
+      display: Verifier
+      max_items: 1
+      instructions: The user who approves publications for this researcher.
+  -
+    handle: scholarly_last_fetched
+    field:
+      type: date
+      display: Last fetched
+      time_enabled: true
+      read_only: true
