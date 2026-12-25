@@ -131,6 +131,7 @@ tabs:
                 pubmed: PubMed
                 scopus: Scopus
                 wos: Web of Science
+                import: File import
           -
             handle: confidence_score
             field:

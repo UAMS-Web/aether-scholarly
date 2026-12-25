@@ -51,6 +51,64 @@ final class PublicationRepository
     }
 
     /**
+     * The share of two titles' characters that must match for them to name one publication.
+     */
+    public const float TITLE_SIMILARITY = 90.0;
+
+    /**
+     * Find a stored publication whose title is the same or nearly the same.
+     *
+     * For a record that carries neither identifier. Titles are compared by letters and digits only,
+     * so case, punctuation and spacing do not matter, and a title that matches at least
+     * `TITLE_SIMILARITY` percent counts as the same.
+     *
+     * @param  string  $title  The title as the file wrote it.
+     * @return ?StoredEntry The first similar publication, or null when none is stored.
+     *
+     * @throws LogicException When the host's entry query is not the Stache one.
+     */
+    public function findByTitle(string $title): ?StoredEntry
+    {
+        $wanted = self::titleKey($title);
+        if ($wanted === '') {
+            return null;
+        }
+
+        $query = Entry::query();
+        if (! $query instanceof EntryQueryBuilder) {
+            throw new LogicException('The publications lookup needs the Stache entry query builder, got '.$query::class.'.');
+        }
+
+        $query->where('collection', self::COLLECTION);
+        $all = $query->get();
+        foreach ($all instanceof Collection ? $all : [] as $publication) {
+            $stored = $publication instanceof StoredEntry ? $publication->get('title') : null;
+            if (! is_string($stored)) {
+                continue;
+            }
+
+            $percent = 0.0;
+            similar_text($wanted, self::titleKey($stored), $percent);
+            if ($percent >= self::TITLE_SIMILARITY) {
+                return $publication;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * A title reduced to lowercase letters and digits.
+     *
+     * @param  string  $title  The title.
+     * @return string The comparison key.
+     */
+    private static function titleKey(string $title): string
+    {
+        return (string) preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower($title));
+    }
+
+    /**
      * The stored publications that belong to a researcher.
      *
      * @param  string  $researcherId  The researcher entry id.
