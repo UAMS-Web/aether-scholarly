@@ -35,4 +35,15 @@ return [
     // string, or null for none. Read it from the environment, never commit it.
     'pubmed_api_key' => env('SCHOLARLY_PUBMED_API_KEY'),
 
+    // The score below which a name-search candidate with no hard identifier is dropped
+    // instead of queued. Takes a number from 0 to 1. A work matched by an ORCID iD is
+    // never dropped.
+    'discard_floor' => 0.1,
+
+    // How common each surname is, in people per million, keyed by the lowercased
+    // surname. A common surname lowers a candidate's score, and at 999 or more
+    // (a commonness of 0.75) never auto-approves. Takes a map such as ['smith' => 10000].
+    // A surname not listed counts as rare.
+    'surname_prevalence' => [],
+
 ];

@@ -8,6 +8,7 @@
 **Guides**
 
 - [Task guide](Task-guide.md)
+- [Confidence scoring](Confidence-scoring.md)
 
 **Troubleshooting**
 

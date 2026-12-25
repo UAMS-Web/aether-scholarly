@@ -13,6 +13,12 @@ tabs:
               validate:
                 - required
           -
+            handle: mesh_terms
+            field:
+              type: taggable
+              display: MeSH terms
+              instructions: The MeSH descriptors the source assigns. The confidence scorer compares them with the researcher's other works.
+          -
             handle: abstract
             field:
               type: textarea
@@ -122,7 +128,7 @@ tabs:
             field:
               type: float
               display: Confidence score
-              instructions: A score from 0 to 1. Phase 1 leaves it empty.
+              instructions: The probability from 0 to 1 that the publication belongs to the researcher. A hard-identifier match scores 1.
           -
             handle: verification_status
             field:

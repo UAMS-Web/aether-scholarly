@@ -19,6 +19,16 @@ Statamic discovers the service provider through `extra.laravel.providers` in `co
 php artisan vendor:publish --tag=aether-scholarly-config
 ```
 
+## Scoring
+
+A work found by a name search (`scholarly:fetch-pubmed`) is scored against what the researcher's confirmed works share: co-authors, MeSH terms, journal, affiliation, years and agreement between sources. A work matched by an ORCID iD is certain and skips scoring. The score decides one of three bands: approved without review at or above the researcher's `scholarly_auto_approve_threshold`, queued for a verifier in the middle, and dropped below `discard_floor`. A rejected publication stays rejected when a later fetch finds it again, and a confirmed one enriches the next run. The [confidence scoring page](docs/wiki/Confidence-scoring.md) has the signals, the weights and the settings.
+
+| Setting | Where | Default | Effect |
+| --- | --- | --- | --- |
+| `scholarly_auto_approve_threshold` | Researcher entry | empty | Score from 0 to 1 at or above which a publication is approved without review. |
+| `discard_floor` | `config/aether-scholarly.php` | `0.1` | Score below which a name-search candidate is dropped. |
+| `surname_prevalence` | `config/aether-scholarly.php` | empty | People per million by lowercased surname; a common surname lowers the score and never auto-approves. |
+
 ## Development
 
 - [Development guide](docs/DEVELOPMENT.md): the host application the add-on is exercised in, and the commands to run.

@@ -22,6 +22,12 @@ fields:
       max_items: 1
       instructions: The user who approves publications for this researcher.
   -
+    handle: scholarly_auto_approve_threshold
+    field:
+      type: float
+      display: Auto-approve threshold
+      instructions: 'A score from 0 to 1. A publication scoring at or above it is approved without review. Leave empty to review every publication.'
+  -
     handle: scholarly_last_fetched
     field:
       type: date

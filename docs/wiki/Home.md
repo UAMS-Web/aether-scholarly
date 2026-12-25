@@ -13,6 +13,8 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 - [Task guide](Task-guide.md): one task, the steps, and the reference it used.
 
+- [Confidence scoring](Confidence-scoring.md): how a fetched publication is matched to a researcher, and the settings that tune it.
+
 ## Troubleshooting
 
 - [Troubleshooting](Troubleshooting.md): one entry per symptom, with its cause and fix.

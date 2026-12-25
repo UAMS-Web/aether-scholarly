@@ -19,6 +19,7 @@ final readonly class WorkRecord
      * @param  ?string  $issue  The journal issue, or null when the source reports none.
      * @param  ?string  $pages  The page range, or null when the source reports none.
      * @param  list<array{name: string, affiliation: ?string}>  $authors  The authors in order, each with the affiliation the source gives, or none when the source lists no authors.
+     * @param  list<string>  $meshTerms  The MeSH descriptors the source assigns, or none when it assigns none.
      */
     public function __construct(
         public string $title,
@@ -30,6 +31,7 @@ final readonly class WorkRecord
         public ?string $issue = null,
         public ?string $pages = null,
         public array $authors = [],
+        public array $meshTerms = [],
     ) {}
 
     /**

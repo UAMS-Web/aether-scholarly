@@ -9,6 +9,7 @@ use Statamic\Entries\Entry as StoredEntry;
 use Statamic\Facades\Entry;
 use UAMSWeb\Aether\Scholarly\Publications\PublicationWriter;
 use UAMSWeb\Aether\Scholarly\Publications\WorkRecord;
+use UAMSWeb\Aether\Scholarly\Scoring\ScorerFactory;
 use UAMSWeb\Aether\Scholarly\Sources\SourceException;
 
 /**
@@ -44,6 +45,16 @@ abstract class FetchSourceCommand extends Command
     abstract protected function identifierLabel(): string;
 
     /**
+     * Whether the source matches a researcher by a hard identifier, so its works skip scoring.
+     *
+     * @return bool True for a source queried by an identifier such as an ORCID iD, false for a name search.
+     */
+    protected function anchored(): bool
+    {
+        return false;
+    }
+
+    /**
      * Fetch the works of one researcher.
      *
      * @param  string  $identifier  The researcher's identifier for this source.
@@ -65,6 +76,7 @@ abstract class FetchSourceCommand extends Command
             PublicationWriter::CREATED => 0,
             PublicationWriter::UPDATED => 0,
             PublicationWriter::UNCHANGED => 0,
+            PublicationWriter::DISCARDED => 0,
         ];
         $skipped = 0;
         $unidentified = 0;
@@ -111,6 +123,9 @@ abstract class FetchSourceCommand extends Command
                     $malformed++;
                 }
 
+                // Score against what the researcher's confirmed and rejected works show
+                $scorer = app(ScorerFactory::class)->for($researcher, $this->anchored());
+
                 // Store each work that has an identifier to deduplicate on
                 foreach ($fetched['works'] as $work) {
                     if (! $work->isIdentifiable()) {
@@ -119,7 +134,7 @@ abstract class FetchSourceCommand extends Command
                         continue;
                     }
 
-                    $counts[$writer->store($work, $this->source(), $id)]++;
+                    $counts[$writer->store($work, $this->source(), $id, $scorer)]++;
                 }
 
                 // Record the fetch only after every work was stored
@@ -130,13 +145,14 @@ abstract class FetchSourceCommand extends Command
 
         // Report the totals
         $this->components->info(sprintf(
-            'Created %d, updated %d, unchanged %d. Skipped %d without %s, %d works without a PubMed id or DOI, %d malformed records, %d failed.',
+            'Created %d, updated %d, unchanged %d. Skipped %d without %s, %d works without a PubMed id or DOI, %d discarded below the score floor, %d malformed records, %d failed.',
             $counts[PublicationWriter::CREATED],
             $counts[PublicationWriter::UPDATED],
             $counts[PublicationWriter::UNCHANGED],
             $skipped,
             $this->identifierLabel(),
             $unidentified,
+            $counts[PublicationWriter::DISCARDED],
             $malformed,
             $failed,
         ));
