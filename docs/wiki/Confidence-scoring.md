@@ -40,6 +40,10 @@ New candidates reach the verifier by email, a webhook and a Control Panel dashbo
 | Review | Between the floor and the threshold, or the researcher has no threshold | The publication is stored as a `candidate` with its score |
 | Discard | Below `discard_floor` | The work is not stored |
 
+## The review page
+
+Candidates in the queue band are decided on the `Review publications` page of the Control Panel. It lists the candidates of the researchers who name the signed-in user as `scholarly_verifier` (a super user sees every candidate), with the title, journal, date, authors, score and links, and records `Approve` or `Reject` for one row or a selection. The user needs only the `access cp` permission, not the right to view the publications collection. A decision the user may not make is refused with a message and changes nothing, even for the other publications in the same selection.
+
 ## The score breakdown
 
 Each scored publication stores `confidence_breakdown`: its band, whether a hard identifier matched, and one row per signal with its label, match value from 0 to 1, weight, contribution and a one-line reason. The contributions add up to the raw score, which calibration then turns into the stored `confidence_score`. The Control Panel shows the rows in the `Why this score` field, strongest first, and says so instead when a hard identifier matched. A candidate with no score has no breakdown.

@@ -1,5 +1,6 @@
 import ConfidenceFieldtype from './components/ConfidenceFieldtype.vue'
 import PublicationsFieldtype from './components/PublicationsFieldtype.vue'
+import ReviewQueue from './pages/ReviewQueue.vue'
 
 // Control Panel entry point. Components and fieldtypes register inside the booting callback so
 // they run once Statamic has initialized. The component name is the fieldtype handle plus
@@ -7,4 +8,5 @@ import PublicationsFieldtype from './components/PublicationsFieldtype.vue'
 Statamic.booting(() => {
     Statamic.$components.register('scholarly_confidence-fieldtype', ConfidenceFieldtype)
     Statamic.$components.register('scholarly_publications-fieldtype', PublicationsFieldtype)
+    Statamic.$inertia.register('scholarly::ReviewQueue', ReviewQueue)
 })
