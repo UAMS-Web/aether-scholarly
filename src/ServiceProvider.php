@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Statamic\Facades\Blueprint;
 use Statamic\Facades\Fieldset;
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\Scholarly\Console\Commands\FetchOrcidCommand;
 use UAMSWeb\Aether\Scholarly\Console\Commands\InstallCommand;
 
 /**
@@ -48,6 +49,7 @@ class ServiceProvider extends AddonServiceProvider
      */
     protected $commands = [
         InstallCommand::class,
+        FetchOrcidCommand::class,
     ];
 
     /**
