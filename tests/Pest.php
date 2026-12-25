@@ -11,8 +11,6 @@
 
 declare(strict_types=1);
 
-use Statamic\Testing\Concerns\PreventsSavingStacheItemsToDisk;
 use UAMSWeb\Aether\Scholarly\Tests\TestCase;
 
-// Keep every Stache item an Integration test saves off the disk, so tests leave no content behind
-pest()->extend(TestCase::class)->use(PreventsSavingStacheItemsToDisk::class)->in('Integration');
+pest()->extend(TestCase::class)->in('Integration');
