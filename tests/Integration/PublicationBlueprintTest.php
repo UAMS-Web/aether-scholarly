@@ -123,5 +123,5 @@ it('offers the researcher fields the later slices read', function (): void {
     $handles = $fieldset->fields()->all()->keys()->all();
 
     // Expect the identifier, verifier, auto-approve threshold and last-fetched fields
-    expect($handles)->toBe(['orcid_id', 'pubmed_author_string', 'scopus_author_id', 'wos_researcher_id', 'scholarly_verifier', 'scholarly_auto_approve_threshold', 'scholarly_last_fetched']);
+    expect($handles)->toBe(['orcid_id', 'pubmed_author_string', 'scopus_author_id', 'wos_researcher_id', 'scholarly_verifier', 'scholarly_auto_approve_threshold', 'scholarly_publications', 'scholarly_last_fetched']);
 });

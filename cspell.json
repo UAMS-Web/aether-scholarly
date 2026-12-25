@@ -34,6 +34,9 @@
         "public/vendor/**",
         "build/**",
         "dist/**",
+        // The committed Control Panel build is generated, minified output from resources/js; its words come from
+        // vendored libraries, and the sources it is built from are checked.
+        "resources/dist/**",
         "storage/**",
         "bootstrap/cache/**",
         "**/*.lock",
