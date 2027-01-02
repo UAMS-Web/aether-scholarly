@@ -4560,16 +4560,16 @@
         },
         {
             "name": "rhukster/dom-sanitizer",
-            "version": "1.0.22",
+            "version": "1.0.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rhukster/dom-sanitizer.git",
-                "reference": "56e7f26f0932da7cb946d9d751c88200ff3e6eb0"
+                "reference": "6a7defc0a1c2b79d2e44f0c9891fa61b69a06775"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rhukster/dom-sanitizer/zipball/56e7f26f0932da7cb946d9d751c88200ff3e6eb0",
-                "reference": "56e7f26f0932da7cb946d9d751c88200ff3e6eb0",
+                "url": "https://api.github.com/repos/rhukster/dom-sanitizer/zipball/6a7defc0a1c2b79d2e44f0c9891fa61b69a06775",
+                "reference": "6a7defc0a1c2b79d2e44f0c9891fa61b69a06775",
                 "shasum": ""
             },
             "require": {
@@ -4599,9 +4599,10 @@
             "description": "A simple but effective DOM/SVG/MathML Sanitizer for PHP 7.4+",
             "support": {
                 "issues": "https://github.com/rhukster/dom-sanitizer/issues",
-                "source": "https://github.com/rhukster/dom-sanitizer/tree/1.0.22"
+                "source": "https://github.com/rhukster/dom-sanitizer/tree/1.0.24"
             },
-            "time": "2026-12-21T17:22:44+00:00"
+            "time": "2026-12-30T15:03:36+00:00",
+            "published-time": "2026-12-30T15:05:13+00:00"
         },
         {
             "name": "scrivo/highlight.php",
@@ -4882,16 +4883,16 @@
         },
         {
             "name": "spomky-labs/cbor-php",
-            "version": "3.4.3",
+            "version": "3.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Spomky-Labs/cbor-php.git",
-                "reference": "67dce814e04571ce74daae02c30ac4fcda65585b"
+                "reference": "803cc0592deae69340e0f1834fc60a5b1252ddc0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/67dce814e04571ce74daae02c30ac4fcda65585b",
-                "reference": "67dce814e04571ce74daae02c30ac4fcda65585b",
+                "url": "https://api.github.com/repos/Spomky-Labs/cbor-php/zipball/803cc0592deae69340e0f1834fc60a5b1252ddc0",
+                "reference": "803cc0592deae69340e0f1834fc60a5b1252ddc0",
                 "shasum": ""
             },
             "require": {
@@ -4902,7 +4903,6 @@
             },
             "require-dev": {
                 "ext-json": "*",
-                "roave/security-advisories": "dev-latest",
                 "symfony/error-handler": "^6.4|^7.1|^8.0",
                 "symfony/var-dumper": "^6.4|^7.1|^8.0"
             },
@@ -4938,7 +4938,7 @@
             ],
             "support": {
                 "issues": "https://github.com/Spomky-Labs/cbor-php/issues",
-                "source": "https://github.com/Spomky-Labs/cbor-php/tree/3.4.3"
+                "source": "https://github.com/Spomky-Labs/cbor-php/tree/3.5.2"
             },
             "funding": [
                 {
@@ -4950,7 +4950,8 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-12-05T22:23:28+00:00"
+            "time": "2026-12-31T16:23:27+00:00",
+            "published-time": "2026-12-31T16:27:47+00:00"
         },
         {
             "name": "spomky-labs/pki-framework",
@@ -13804,16 +13805,16 @@
         },
         {
             "name": "uams-web/patches-pest-plugin-mutate",
-            "version": "v1.7.0",
+            "version": "v1.7.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/UAMS-Web/patches-pest-plugin-mutate.git",
-                "reference": "e9ace59dbf22549b9e98199e050eba8b6e900bc2"
+                "reference": "0d791ac8d08ddbe4704825f0762a777dcda8b175"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/UAMS-Web/patches-pest-plugin-mutate/zipball/e9ace59dbf22549b9e98199e050eba8b6e900bc2",
-                "reference": "e9ace59dbf22549b9e98199e050eba8b6e900bc2",
+                "url": "https://api.github.com/repos/UAMS-Web/patches-pest-plugin-mutate/zipball/0d791ac8d08ddbe4704825f0762a777dcda8b175",
+                "reference": "0d791ac8d08ddbe4704825f0762a777dcda8b175",
                 "shasum": ""
             },
             "require": {
@@ -13849,7 +13850,7 @@
                         },
                         {
                             "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-drop-parallel-runner-options.patch",
-                            "description": "Drop the parallel runner's options (--passthru-php, --processes and the rest) from each mutant child so a parallel run given one cannot score every mutant killed (temporary; see UAMS-Web/uams-statamic-archive#2926, UAMS-Web/uams-statamic-archive#2947)"
+                            "description": "Drop --shard, --update-shards and the parallel runner's options (--passthru-php, --processes and the rest) from each mutant child so a run given one cannot score every mutant killed, or write the shard timings of one mutant's tests (temporary; see UAMS-Web/uams-statamic-archive#2926, UAMS-Web/uams-statamic-archive#2947, UAMS-Web/patches-pest-plugin-mutate#249, UAMS-Web/patches-pest-plugin-mutate#257)"
                         },
                         {
                             "url": "vendor/uams-web/patches-pest-plugin-mutate/patches/pest-plugin-mutate-function-defaults.patch",
@@ -13913,8 +13914,8 @@
                 "issues": "https://github.com/UAMS-Web/patches-pest-plugin-mutate/issues",
                 "source": "https://github.com/UAMS-Web/patches-pest-plugin-mutate"
             },
-            "time": "2026-12-27T03:47:37+00:00",
-            "published-time": "2026-12-27T03:53:03+00:00"
+            "time": "2026-12-27T23:16:23+00:00",
+            "published-time": "2026-12-27T23:20:33+00:00"
         }
     ],
     "aliases": [],
